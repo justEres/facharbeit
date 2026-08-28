@@ -8,10 +8,9 @@
 #set text(
   lang: "de",
   size: 12pt,
-  font: "Times New Roman"
+  font: "Libertinus Serif"
 )
 
-// Nutzt die lokal installierte Schriftfamilie (siehe ~/.local/share/fonts)
 #set par(justify: true, leading: 0.95em)
 
 #show heading: set block(above: 0.45cm, below: 0.45cm)
@@ -103,10 +102,16 @@
 )[
   #it
 ]
-#set page(margin: 0pt, numbering: none)
-#image("formblaetter.pdf", page: 1, width: 100%, height: 100%)
-#pagebreak()
-#image("formblaetter.pdf", page: 2, width: 100%, height: 100%)
+#set page(numbering: none)
+#align(center + horizon)[
+  #text(size: 25pt, weight: "bold")[Eigene Programmiersprache mit WebAssembly]
+
+  #v(1.2cm)
+  #text(size: 16pt)[Facharbeit im Fach Informatik]
+
+  #v(2cm)
+  #text(size: 14pt)[Erik Tschöpe]
+]
 #pagebreak()
 #set page(
   paper: "a4",
@@ -776,10 +781,6 @@ Ausschließlich Online-Quellen, da keine gedruckten Bücher verwendet wurden. Al
 
 Für die Facharbeit wurde KI als unterstützendes Hilfsmittel für Strukturierung, sprachliche Überarbeitung und Layout in Typst genutzt. Die inhaltliche Entwicklung des Selbstversuchs, der Compiler-Code und die technischen Entscheidungen wurden eigenständig erarbeitet.
 
-#pagebreak()
-
-#set page(margin: 0pt, numbering: none)
-#image("formblaetter.pdf", page: 3, width: 100%, height: 100%)
 #pagebreak()
 
 #set page(

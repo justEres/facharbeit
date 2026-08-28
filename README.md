@@ -2,7 +2,7 @@
 
 Dieses Repository enthält den vollständigen Quellcode und die Dokumentation meiner Facharbeit zum Thema Entwicklung einer eigenen Programmiersprache und deren Compiler mit Fokus auf moderne Compilerarchitekturen und WebAssembly als Zielplattform.
 
-Die Arbeit kombiniert theoretische Grundlagen mit einer praktischen Implementierung eines Compilers, geschrieben in Rust, sowie der vollständigen schriftlichen Ausarbeitung, gesetzt mit Typst.
+Die Arbeit kombiniert theoretische Grundlagen mit einer praktischen Implementierung eines Compilers in Rust. Die schriftliche Ausarbeitung wurde mit Typst gesetzt. Die öffentliche Fassung enthält keine schulischen Formblätter oder Bewertungsunterlagen.
 
 ---
 
@@ -31,8 +31,6 @@ Zusätzlich behandelt die schriftliche Ausarbeitung die theoretischen Grundlagen
 .
 ├── src/                  # Rust Compiler-Implementierung
 ├── examples/             # Beispielprogramme in der eigenen Sprache
-├── infos/                # Zusätzliche Informationen und Materialien
-├── fonts/                # Schriftarten für das Typst-Dokument
 ├── vendor/               # Externe Abhängigkeiten
 │
 ├── facharbeit.typ        # Hauptdatei der Facharbeit (Typst)
