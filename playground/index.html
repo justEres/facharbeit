@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Eres Playground</title>
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="./style.css?v=4">
+    <link rel="stylesheet" href="./style.css?v=6">
   </head>
   <body>
     <div class="page-shell">
@@ -60,12 +60,13 @@
 
         <section class="panel inspector-panel">
           <div class="panel-heading">
-            <h2>Inspector</h2>
+            <h2 id="inspector-heading">Inspector</h2>
             <div class="ast-zoom-controls">
               <span class="ast-gesture-hint">Scroll to zoom · drag to pan</span>
               <button id="ast-zoom-out" type="button" title="Zoom out">-</button>
               <button id="ast-zoom-reset" type="button" title="Fit tree width">100%</button>
               <button id="ast-zoom-in" type="button" title="Zoom in">+</button>
+              <button id="ast-fullscreen" type="button" title="Show AST fullscreen" aria-controls="ast-output">Fullscreen</button>
             </div>
           </div>
           <div class="tab-strip" role="tablist" aria-label="Inspector tabs">
@@ -92,6 +93,6 @@
     <script src="./vendor/d3-flextree/d3-flextree.min.js?v=4"></script>
     <script src="./vendor/highlightjs/highlight.min.js"></script>
     <script src="./vendor/highlightjs/wasm-browser.min.js"></script>
-    <script type="module" src="./app.js?v=6"></script>
+    <script type="module" src="./app.js?v=9"></script>
   </body>
 </html>

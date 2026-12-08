@@ -1,121 +1,43 @@
 import init, { compile_playground } from "./pkg/facharbeit.js";
 
 const examples = {
-  TinyPrint: {
-    source: `// Kleines Beispiel für Compiler, Tokens und Ausgabe.
+  Addition: {
+    source: `// Addiert zwei ganze Zahlen und gibt 12 aus.
 fn main() {
-    // Gibt die Zahl 7 aus.
-    print(7);
-    // Beendet das Programm.
+    print(7 + 5);
     return;
 }
 `,
     args: "",
   },
-  NestedMath: {
-    source: `// Verschachtelter Ausdruck mit mehreren Rechenschritten.
+  Rechenreihenfolge: {
+    source: `// Punkt vor Strich ergibt 17. Mit Klammern ergibt sich 24.
 fn main() {
-    let result = ((3 + 4) * (10 - 2)) + ((18 / 3) * (5 + (2 * 2)));
-    // Gibt das Ergebnis aus.
-    print(result);
-    // Beendet das Programm.
+    let ohne_klammern = 7 + 5 * 2;
+    let mit_klammern = (7 + 5) * 2;
+    print(ohne_klammern);
+    print(mit_klammern);
     return;
 }
 `,
     args: "",
   },
-  Factorial: {
-    source: `// Berechnet eine Fakultät mit Rekursion und Fallunterscheidung.
-fn fact(n) -> Int {
-    // Abbruchfall für n kleiner oder gleich 1.
-    if (n <= 1) {
-        return 1;
-    } else {
-        // Rekursiver Schritt: n mal (n - 1)!
-        return n * fact(n - 1);
-    }
+  Funktionsaufruf: {
+    source: `// Eine eigene Funktion gibt das Doppelte einer Zahl zurück.
+fn verdoppeln(zahl) -> Int {
+    return zahl * 2;
 }
 
 fn main() {
-    // Gibt 10! aus.
-    print(fact(10));
-    // Beendet das Programm.
+    print(verdoppeln(6));
     return;
 }
 `,
     args: "",
   },
-  FunctionChain: {
-    source: `// Mehrere kleine Funktionen reichen ihre Ergebnisse weiter.
-fn add(a, b) -> Int {
-    // Addiert zwei Zahlen.
-    return a + b;
-}
-
-fn double_value(n) -> Int {
-    // Verdoppelt n mit add.
-    return add(n, n);
-}
-
-fn square(n) -> Int {
-    // Multipliziert n mit sich selbst.
-    return n * n;
-}
-
-fn pipeline(n) -> Int {
-    // Verdoppelt n, quadriert das Ergebnis und addiert 3.
-    return square(double_value(n)) + 3;
-}
-
-fn main() {
-    // Gibt das Ergebnis für den Eingabewert 5 aus.
-    print(pipeline(5));
-    // Beendet das Programm.
-    return;
-}
-`,
-    args: "",
-  },
-  NumberClassifier: {
-    source: `// Ordnet Zahlen anhand verschachtelter Bedingungen einer Klasse zu.
-fn classify(n) -> Int {
-    // Kleinste Zahlen erhalten den Wert 100.
-    if (n <= 2) {
-        return 100;
-    } else {
-        // Zahlen bis 5 erhalten den Wert 200.
-        if (n <= 5) {
-            return 200;
-        } else {
-            // Zahlen bis 10 erhalten den Wert 300.
-            if (n <= 10) {
-                return 300;
-            } else {
-                // Größere Zahlen erhalten den Wert 400.
-                return 400;
-            }
-        }
-    }
-}
-
-fn score(a, b, c) -> Int {
-    // Addiert die Klassenwerte dreier Zahlen.
-    return classify(a) + classify(b) + classify(c);
-}
-
-fn main() {
-    // Gibt den Gesamtwert für 1, 4 und 12 aus.
-    print(score(1, 4, 12));
-    // Beendet das Programm.
-    return;
-}
-`,
-    args: "",
-  },
-  MiniToolkit: {
-    source: `// Größeres Beispiel mit Bedingungen, Rekursion und Funktionsaufrufen.
-fn max(a, b) -> Int {
-    // Gibt den größeren Wert zurück.
+  Vergleich: {
+    source: `// Probier verschiedene Zahlen im Feld für die Argumente von main.
+fn groessere_zahl(a, b) -> Int {
     if (a >= b) {
         return a;
     } else {
@@ -123,72 +45,88 @@ fn max(a, b) -> Int {
     }
 }
 
-fn min(a, b) -> Int {
-    // Gibt den kleineren Wert zurück.
-    if (a <= b) {
-        return a;
-    } else {
-        return b;
-    }
+fn main(a, b) {
+    print(groessere_zahl(a, b));
+    return;
 }
-
-fn clamp(value, low, high) -> Int {
-    // Begrenzt value auf den Bereich von low bis high.
-    return min(max(value, low), high);
-}
-
-fn triangular(n) -> Int {
-    // Berechnet 1 + 2 + ... + n rekursiv.
+`,
+    args: "4, 9",
+  },
+  "Fakultät": {
+    source: `// Die Fakultät multipliziert alle ganzen Zahlen von 1 bis n.
+fn fakultaet(n) -> Int {
     if (n <= 1) {
         return 1;
     } else {
-        return n + triangular(n - 1);
+        // Die Funktion ruft sich mit der nächstkleineren Zahl selbst auf.
+        return n * fakultaet(n - 1);
     }
 }
 
-fn weighted_value(a, b, c) -> Int {
-    // Gewichtet drei Eingaben unterschiedlich.
-    return (a * 3) + (b * 2) + c;
-}
-
-fn final_score(seed) -> Int {
-    // Verknüpft mehrere Hilfsfunktionen.
-    return clamp(weighted_value(seed, triangular(4), max(seed + 5, 9)), 10, 80);
-}
-
 fn main() {
-    // Gibt das Ergebnis für den Startwert 6 aus.
-    print(final_score(6));
-    // Beendet das Programm.
+    // Gibt die Fakultät von 5 aus, also 120.
+    print(fakultaet(5));
     return;
 }
 `,
     args: "",
   },
-  BranchingShowcase: {
-    source: `// Vergleicht mehrere Werte und wählt abhängig davon ein Ergebnis.
-fn choose(a, b, c) -> Int {
-    // Wenn a am größten ist, wird ein eigener Wert zurückgegeben.
-    if ((a > b) == (a > c)) {
-        return a + 100;
+  Klassenfahrt: {
+    source: `// main bekommt die Gruppengröße und das Budget pro Person in Euro.
+fn busanzahl(personen) -> Int {
+    // Ein Bus hat 30 Plätze. Auch für eine Teilgruppe brauchen wir einen Bus.
+    return (personen + 29) / 30;
+}
+
+fn fahrtkosten(personen) -> Int {
+    return busanzahl(personen) * 360;
+}
+
+fn eintrittspreis(personen) -> Int {
+    // Ab 20 Personen gilt der Gruppenpreis.
+    if (personen >= 20) {
+        return 9;
     } else {
-        // Sonst werden b und c miteinander verglichen.
-        if (b > c) {
-            return b + 200;
-        } else {
-            return c + 300;
-        }
+        return 12;
     }
 }
 
-fn main() {
-    // Gibt das Ergebnis für 4, 9 und 7 aus.
-    print(choose(4, 9, 7));
-    // Beendet das Programm.
+fn gesamtkosten(personen) -> Int {
+    let fahrt = fahrtkosten(personen);
+    let eintritt = personen * eintrittspreis(personen);
+    return fahrt + eintritt;
+}
+
+fn preis_pro_person(gesamt, personen) -> Int {
+    // Auf ganze Euro aufrunden, damit alle Kosten gedeckt sind.
+    return (gesamt + personen - 1) / personen;
+}
+
+fn passt_ins_budget(preis, budget) -> Int {
+    if (preis <= budget) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+fn main(personen, budget) {
+    // Ohne Teilnehmende gibt es nichts zu berechnen.
+    if (personen <= 0) {
+        return;
+    }
+
+    let gesamt = gesamtkosten(personen);
+    let preis = preis_pro_person(gesamt, personen);
+
+    // Ausgabe: Gesamtkosten, Preis pro Person, Budget eingehalten (1 oder 0).
+    print(gesamt);
+    print(preis);
+    print(passt_ins_budget(preis, budget));
     return;
 }
 `,
-    args: "",
+    args: "24, 30",
   },
 };
 
@@ -209,6 +147,8 @@ const paneDivider = document.querySelector("#pane-divider");
 const astZoomOutButton = document.querySelector("#ast-zoom-out");
 const astZoomResetButton = document.querySelector("#ast-zoom-reset");
 const astZoomInButton = document.querySelector("#ast-zoom-in");
+const astFullscreenButton = document.querySelector("#ast-fullscreen");
+const inspectorHeading = document.querySelector("#inspector-heading");
 const tabButtons = Array.from(document.querySelectorAll(".tab-button"));
 const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
 
@@ -220,7 +160,7 @@ let astBaseHeight = 0;
 let astRootX = 0;
 const AST_NODE_HEIGHT = 68;
 const AST_LEVEL_GAP = 40;
-const AST_FUNCTION_SPACING = 40;
+const AST_FUNCTION_SPACING = 100;
 const AST_FUNCTION_PALETTE = [
   { fill: "#18344b", stroke: "#68a3d0" },
   { fill: "#183a34", stroke: "#5aa993" },
@@ -280,7 +220,12 @@ function highlightSource(source) {
     }
   }
 
-  sourceHighlighted.innerHTML = `${html}\n`;
+  const lines = html.split("\n");
+  sourceHighlighted.parentElement.style.setProperty("--line-digits", String(lines.length).length);
+  sourceHighlighted.innerHTML = lines
+    .map((line) => `<span class="source-line">${line}</span>`)
+    .join("");
+  syncEditorScroll();
 }
 
 function syncEditorScroll() {
@@ -294,7 +239,6 @@ function setExample(name) {
   mainArgsInput.value = example.args;
   runtimeOutput.textContent = "Ready.";
   highlightSource(example.source);
-  syncEditorScroll();
 }
 
 function parseArgs(rawValue, expectedCount) {
@@ -858,13 +802,17 @@ function applyAstZoom() {
   diagram.style.transform = `scale(${astZoom})`;
 }
 
+function minimumAstZoom() {
+  return document.fullscreenElement === inspectorPanel ? 0.1 : 0.35;
+}
+
 function fitAstToPane() {
   if (!astBaseWidth || !astBaseHeight) {
     return;
   }
 
   const width = Math.max(1, astOutput.clientWidth - 40);
-  astZoom = Math.max(0.35, Math.min(1, width / astBaseWidth));
+  astZoom = Math.max(minimumAstZoom(), Math.min(1, width / astBaseWidth));
   applyAstZoom();
   const rootScrollLeft = astRootX * astZoom - astOutput.clientWidth / 2;
   astOutput.scrollLeft = Math.max(0, Math.min(rootScrollLeft, astOutput.scrollWidth - astOutput.clientWidth));
@@ -873,7 +821,7 @@ function fitAstToPane() {
 
 function setAstZoom(nextZoom, focusClientX = null, focusClientY = null) {
   const previousZoom = astZoom;
-  const clampedZoom = Math.max(0.35, Math.min(3, nextZoom));
+  const clampedZoom = Math.max(minimumAstZoom(), Math.min(3, nextZoom));
   if (clampedZoom === previousZoom) {
     return;
   }
@@ -936,6 +884,16 @@ async function compileCurrentSource() {
   return result;
 }
 
+async function compileAndReport() {
+  try {
+    await compileCurrentSource();
+  } catch (error) {
+    lastCompilation = null;
+    compilerStatus.textContent = "Compilation failed.";
+    runtimeOutput.textContent = error instanceof Error ? error.message : String(error);
+  }
+}
+
 async function runCurrentProgram() {
   const result = lastCompilation ?? (await compileCurrentSource());
   const args = parseArgs(mainArgsInput.value, result.main_param_count);
@@ -950,6 +908,10 @@ async function runCurrentProgram() {
       },
     },
   });
+
+  if (lastCompilation !== result) {
+    return;
+  }
 
   const main = instance.exports.main;
   if (typeof main !== "function") {
@@ -988,24 +950,17 @@ function populateExamples() {
   exampleSelect.addEventListener("change", () => {
     setExample(exampleSelect.value);
     lastCompilation = null;
-    compilerStatus.textContent = "Source changed. Compile again.";
     mainArity.textContent = "main arity: -";
     clearStructuredOutputs();
+    if (compilerReady) {
+      void compileAndReport();
+    }
   });
 
-  exampleSelect.value = "Factorial";
-  setExample("Factorial");
+  setExample(exampleSelect.value);
 }
 
-compileButton.addEventListener("click", async () => {
-  try {
-    await compileCurrentSource();
-  } catch (error) {
-    lastCompilation = null;
-    compilerStatus.textContent = "Compilation failed.";
-    runtimeOutput.textContent = error instanceof Error ? error.message : String(error);
-  }
-});
+compileButton.addEventListener("click", compileAndReport);
 
 runButton.addEventListener("click", async () => {
   try {
@@ -1047,6 +1002,51 @@ astZoomInButton.addEventListener("click", () => {
 
 astZoomResetButton.addEventListener("click", () => {
   fitAstToPane();
+});
+
+let inlineAstView = null;
+
+astFullscreenButton.disabled = !document.fullscreenEnabled;
+if (astFullscreenButton.disabled) {
+  astFullscreenButton.title = "Fullscreen is unavailable in this browser context";
+}
+
+astFullscreenButton.addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement === inspectorPanel) {
+      await document.exitFullscreen();
+      return;
+    }
+
+    inlineAstView = {
+      zoom: astZoom,
+      left: astOutput.scrollLeft,
+      top: astOutput.scrollTop,
+    };
+    await inspectorPanel.requestFullscreen();
+  } catch {
+    inlineAstView = null;
+    compilerStatus.textContent = "Could not switch AST fullscreen.";
+  }
+});
+
+inspectorPanel.addEventListener("fullscreenchange", () => {
+  const fullscreen = document.fullscreenElement === inspectorPanel;
+  inspectorHeading.textContent = fullscreen ? "AST" : "Inspector";
+  astFullscreenButton.textContent = fullscreen ? "Exit fullscreen" : "Fullscreen";
+  astFullscreenButton.title = fullscreen ? "Exit fullscreen (Esc)" : "Show AST fullscreen";
+
+  if (fullscreen) {
+    requestAnimationFrame(fitAstToPane);
+  } else if (inlineAstView) {
+    const { zoom, left, top } = inlineAstView;
+    inlineAstView = null;
+    astZoom = zoom;
+    applyAstZoom();
+    astOutput.scrollLeft = left;
+    astOutput.scrollTop = top;
+    astFullscreenButton.focus({ preventScroll: true });
+  }
 });
 
 let astPanState = null;
@@ -1160,7 +1160,7 @@ if (paneDivider) {
 try {
   await init();
   compilerReady = true;
-  await compileCurrentSource();
+  await compileAndReport();
 } catch (error) {
   compilerStatus.textContent = "Compiler failed to load.";
   runtimeOutput.textContent = error instanceof Error ? error.message : String(error);

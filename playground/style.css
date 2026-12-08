@@ -179,7 +179,7 @@ button:hover { background: var(--button-hover); border-color: #3a4656; }
   border-bottom: 1px solid var(--line-soft);
   background: #121720;
 }
-.ast-zoom-controls { display: none; gap: 5px; }
+.ast-zoom-controls { display: none; align-items: center; gap: 5px; }
 .inspector-panel.show-ast-tools .ast-zoom-controls { display: flex; }
 .ast-gesture-hint { color: var(--text-muted); font-size: 0.68rem; white-space: nowrap; }
 .ast-zoom-controls button {
@@ -190,7 +190,21 @@ button:hover { background: var(--button-hover); border-color: #3a4656; }
   color: var(--text-muted);
   font-size: 0.78rem;
 }
-.editor-stack { position: relative; min-height: 0; }
+#ast-fullscreen { white-space: nowrap; }
+.inspector-panel:fullscreen {
+  width: 100%;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr);
+  border: 0;
+  border-radius: 0;
+}
+.inspector-panel:fullscreen .tab-strip { display: none; }
+.editor-stack {
+  position: relative;
+  min-height: 0;
+  --gutter-width: max(2.75rem, calc(1.5rem + var(--line-digits, 1) * 0.5rem));
+  --editor-line-height: 22px;
+}
 textarea, #source-highlighted, pre, .tab-panel {
   width: 100%;
   height: 100%;
@@ -210,6 +224,28 @@ textarea, #source-highlighted, pre, .tab-panel {
   background: var(--editor);
   color: #d7dee8;
   pointer-events: none;
+  counter-reset: source-line;
+}
+.editor-stack :is(#source-highlighted, #source-editor) {
+  padding-inline-start: var(--gutter-width);
+  line-height: var(--editor-line-height);
+  scrollbar-gutter: stable;
+}
+.source-line {
+  position: relative;
+  display: block;
+  min-height: 1lh;
+  counter-increment: source-line;
+}
+.source-line::before {
+  position: absolute;
+  inset-inline-end: calc(100% + 0.7rem);
+  top: 0.16rem;
+  color: #788493;
+  content: counter(source-line);
+  font-size: 0.68rem;
+  user-select: none;
+  white-space: nowrap;
 }
 textarea {
   position: relative;
@@ -418,6 +454,7 @@ pre { overflow: auto; background: transparent; color: #cbd4df; }
   .status-strip { justify-content: flex-start; min-height: 28px; }
   .editor-panel, .inspector-panel, .runtime-panel { border-radius: 7px; }
   textarea, #source-highlighted, pre, .tab-panel { padding: 12px; font-size: 0.78rem; }
+  .editor-stack { --editor-line-height: 21px; }
   .token-list { padding: 10px; gap: 6px; }
   .ast-gesture-hint { display: none; }
   .ast-zoom-controls button { min-width: 26px; padding: 0 6px; }
