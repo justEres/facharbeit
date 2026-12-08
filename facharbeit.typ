@@ -57,7 +57,7 @@
 ]
 
 #let source-file(path, lang: "text") = if render-code-blocks [
-  === #path
+  == #path
   #block[
     #set text(size: 9pt)
     #set text(hyphenate: false)
@@ -120,6 +120,7 @@
 
 #pagebreak()
 
+#counter(page).update(1)
 #set page(
   numbering: "1",
   number-align: right + bottom,
@@ -135,7 +136,7 @@ So ist es ein Traum vieler Entwickler, sich eine eigene Programmiersprache zu er
 Trotzdem bleibt die Entwicklung einer eigenen Programmiersprache für viele Entwickler ein fernes Ziel, da sie häufig mit einem hohen technischen Aufwand verbunden ist und viel Erfahrung erfordert.
 Ein wesentlicher Grund dafür liegt im Bau eines sogenannten Compilers.
 
-Ein Compiler ist ein Programm, das Quellcode in eine für den Computer ausführbare Form übersetzt. Der komplexeste Teil ist dabei das Backend, das für die Erzeugung von plattformspezifischem Maschinencode verantwortlich ist. Unterschiedliche Prozessorarchitekturen und Betriebssysteme erfordern jeweils eigene
+Ein Compiler ist ein Programm, das Quellcode in eine für den Computer ausführbare Form übersetzt. Ein besonders aufwendiger Teil ist dabei häufig das Backend, das für die Erzeugung von plattformspezifischem Maschinencode verantwortlich ist. Unterschiedliche Prozessorarchitekturen und Betriebssysteme erfordern jeweils eigene
 Lösungen, was den Entwicklungsaufwand stark erhöht.
 Aus diesem Grund werden Compiler in der Regel von größeren Entwicklerteams oder
 Unternehmen realisiert und nur selten von einzelnen Amateurentwicklern.
@@ -205,7 +206,7 @@ WebAssembly (WASM) ist ein binäres, plattformunabhängiges Ausführungsformat, 
 
 Für den Compilerbau bietet WASM eine einheitliche Zielplattform, wodurch viele plattformspezifische Details im Backend entfallen. Dadurch ist WASM besonders attraktiv für Hobby-Compiler, weil sich die Komplexität der Codegenerierung reduziert und der Fokus stärker auf Sprachlogik und Semantik liegt.
 
-Das Grundprinzip, nach dem WASM arbeitet, ist die Stack-Maschine, bei der Instruktionen primär auf einem Operand-Stack operieren. Zum Beispiel nimmt die `add`-Instruktion die obersten zwei Werte vom Stack, addiert sie und legt das Ergebnis wieder auf den Stack. Dies ermöglicht eine einfache und effiziente Ausführung von Anweisungen, da keine expliziten Register oder Speicheradressen benötigt werden @mdn-wasm-text-format; @wasm-spec.
+Das Grundprinzip, nach dem WASM arbeitet, ist die Stack-Maschine, bei der Instruktionen primär auf einem Operand-Stack operieren. Zum Beispiel nimmt die `add`-Instruktion die obersten zwei Werte vom Stack, addiert sie und legt das Ergebnis wieder auf den Stack. Für einfache arithmetische Ausdrücke müssen dadurch keine Register direkt verwaltet werden, was die Codegenerierung übersichtlicher macht @mdn-wasm-text-format; @wasm-spec.
 
 WebAssembly wird in Modulen verpackt, die Funktionen, Speicher, Tabellen sowie Import- und Exportdefinitionen enthalten. Ein valides WASM-Modul muss bestimmte Regeln erfüllen, damit es von der Laufzeitumgebung akzeptiert wird. Dazu gehören ein klarer Aufbau des Moduls, die Konsistenz von Funktionssignaturen, die Korrektheit des Kontrollflusses und die Gültigkeit referenzierter Indizes. Der Validator prüft diese Regeln vor der Ausführung, und bei Verstoß wird das Modul nicht instanziiert @wasm-w3c-core; @wasm-spec.
 
@@ -265,7 +266,7 @@ Aus diesem Beispielprogramm wird folgendes WAT generiert, das die gleiche Logik 
 // - Fokus: vollständige Pipeline von Quelltext bis Ausführung
 // - Ergebnisartefakte: Tokens, AST, WAT, Laufzeitausgabe
 
-Die Konzepte des Compilerbaus und die Funktionsweise von WebAssembly wurden nun theoretisch erläutert. Im folgenden Abschnitt wird die praktische Umsetzbarkeit dieser Konzepte mit einem eigenen Mini-Compiler überprüft, der eine eigens definierte, minimalistische Programmiersprache in WebAssembly-Bytecode übersetzt. Dabei wird die gesamte Pipeline von der Quelltexteingabe über die Tokenisierung, das Parsing und die semantische Analyse bis zur Codegenerierung und Ausführung durchlaufen. Ziel ist es, die technischen Schritte anhand konkreter Artefakte wie Token-Stream, AST, generiertem WAT und Laufzeitausgabe nachvollziehbar zu machen.
+Die Konzepte des Compilerbaus und die Funktionsweise von WebAssembly wurden nun theoretisch erläutert. Im folgenden Abschnitt wird die praktische Umsetzbarkeit dieser Konzepte mit einem eigenen Mini-Compiler überprüft, der eine eigens definierte, minimalistische Programmiersprache in WebAssembly-Bytecode übersetzt. Dabei wird die gesamte Pipeline von der Quelltexteingabe über die Tokenisierung und das Parsing bis zur Codegenerierung und Ausführung durchlaufen. Ziel ist es, die technischen Schritte anhand konkreter Artefakte wie Token-Stream, AST, generiertem WAT und Laufzeitausgabe nachvollziehbar zu machen.
 
 == Methodik des Selbstversuchs
 
@@ -317,22 +318,24 @@ pub struct FunctionDecl { // Hält Signatur und Funktionskörper zusammen
 // - Fehlerbehandlung: unerwartete Zeichen, ungültige Zahlen.
 
 Der Lexer liest den Quelltext Zeichen für Zeichen und gruppiert sie in sinnvolle Einheiten, sogenannte Tokens. Er erkennt Schlüsselwörter wie `fn`, `let`, `if`, `else`, `while` und `return`, die eine spezielle Bedeutung haben. Außerdem identifiziert er Literale (z.B. Ganzzahlen) und Identifier (z.B. Funktions- oder Variablennamen). Operatoren und Trennzeichen werden ebenfalls als eigene Token klassifiziert. Bei der Verarbeitung des Quelltexts muss der Lexer auch Fehler erkennen, z.B. wenn ein unerwartetes Zeichen auftaucht oder eine Zahl ungültig formatiert ist @crafting-scanning; @rustc-parser.
-Die verschiedenen Token-Typen werden in einem Enum `TokenKind` modelliert, das die verschiedenen Kategorien von Tokens abdeckt, einschließlich Schlüsselwörtern, Literalen, Operatoren und Fehlern.
+Die verschiedenen Token-Typen werden in einem Enum `TokenKind` modelliert, das die verschiedenen Kategorien von Tokens abdeckt, einschließlich Schlüsselwörtern, Literalen, Operatoren, Trennzeichen und Typangaben. Fehlerfälle werden separat über `LexError` gemeldet.
 
 #figure(kind: "code", caption: [Token-Typen (Quelle: src/token.rs)])[
   #code-box[
 ```rust
 pub enum TokenKind {
     // Schlüsselwörter
-    Let, Return, If, While,
+    Let, Fn, If, Else, While, Return,
     // Inhalte
     Ident(String), Int(i64),
-    // Operatoren / Trenner
-    Plus, Minus, Star, Slash, Equal,
-    LParen, RParen, LBrace, RBrace, Semicolon,
-    // Ende / Fehler
+    // Operatoren
+    Plus, Minus, Star, Slash, Percentage, Equal,
+    EqualEqual, NotEqual, Less, LessEqual, Greater, GreaterEqual,
+    // Trenner und Typangaben
+    LParen, RParen, LBrace, RBrace, Semicolon, Comma,
+    Colon, Arrow, IntType,
+    // Ende
     EOF,
-    Error,
 }
 ```
 ]
@@ -721,7 +724,7 @@ Generated WAT:
 // )
 
 = Fazit
-Um die Leitfrage zu beantworten: WebAssembly erleichtert den Bau eigener Compiler für Amateurentwickler erheblich, da es ein einheitliches Ziel bietet und viele plattformspezifische Details im Backend abstrahiert. Allerdings bleibt die Entwicklung eines Compilers eine komplexe Aufgabe, insbesondere im Frontend (Lexing, Parsing, semantische Analyse). Die Abhängigkeit von Host-Imports und der Sandbox-Umgebung von WASM kann ebenfalls Einschränkungen mit sich bringen. Insgesamt ist WASM eine vielversprechende Plattform für Hobby-Compiler, aber es erfordert dennoch ein gewisses Maß an technischem Verständnis und Aufwand.
+Um die Leitfrage zu beantworten: WebAssembly erleichtert den Bau eigener Compiler für Amateurentwickler erheblich, da es ein einheitliches Ziel bietet und viele plattformspezifische Details im Backend abstrahiert. Allerdings bleibt die Entwicklung eines Compilers eine komplexe Aufgabe, insbesondere im Frontend (Lexing, Parsing und Fehlerdiagnostik). Die Abhängigkeit von Host-Imports und der Sandbox-Umgebung von WASM kann ebenfalls Einschränkungen mit sich bringen. Insgesamt ist WASM eine vielversprechende Plattform für Hobby-Compiler, aber es erfordert dennoch ein gewisses Maß an technischem Verständnis und Aufwand.
 
 Mein persönliches Fazit ist, dass die Entwicklung dieses Mini-Compilers eine äußerst lehrreiche Erfahrung war. Sie hat mir geholfen, die theoretischen Konzepte des Compilerbaus in die Praxis umzusetzen und die Herausforderungen zu verstehen, die mit der Erstellung eines Compilers verbunden sind. Obwohl das Projekt eher ein Proof of Concept als ein produktionsreifer Compiler ist, hat es mir wertvolle Einblicke gegeben und meine Fähigkeiten im Bereich Compilerentwicklung deutlich verbessert.
 
@@ -794,7 +797,7 @@ Für die Facharbeit wurde KI als unterstützendes Hilfsmittel für Strukturierun
 
 #outline(
   title: "Quellcode-Übersicht",
-  target: heading.where(level: 3).after(<appendix-code-start>),
+  target: heading.where(level: 2).after(<appendix-code-start>),
 )
 
 #source-file("factorial.eres", lang: "rust")

@@ -3,3 +3,4 @@
 .VSCodeCounter/
 Cargo.lock
 editors/
+.rendered/

@@ -80,7 +80,7 @@
   ]
 }
 
-#let outline-card(title, lines, height: 4.8cm) = rect(
+#let outline-card(title, lines, height: 5.9cm) = rect(
   fill: panel,
   stroke: (paint: rgb("#253754"), thickness: 0.8pt),
   radius: 14pt,
@@ -412,20 +412,53 @@
   ],
 )
 
+#let playground-visual() = grid(
+  columns: (1.42fr, 0.88fr),
+  gutter: 16pt,
+  flow-card([IM BROWSER], height: 7.05cm, inset: 14pt)[
+    #text(size: 18pt, weight: "bold")[Eres Playground]
+    #v(0.18em)
+    #text(size: 13pt, fill: text-muted)[Compiler direkt im Browser ausprobieren]
+    #v(0.42em)
+    #grid(
+      columns: (0.42cm, 1fr),
+      gutter: 0.3cm,
+      align(start + horizon)[#text(size: 15pt, fill: rgb("#9ad0ff"))[•]],
+      text(size: 15pt, fill: rgb("#9ad0ff"), weight: "bold")[Code eingeben],
+    )
+    #v(-0.2em)
+    #grid(
+      columns: (0.42cm, 1fr),
+      gutter: 0.3cm,
+      align(start + horizon)[#text(size: 15pt, fill: rgb("#8ec07c"))[•]],
+      text(size: 15pt, fill: rgb("#8ec07c"), weight: "bold")[Kompilieren, Struktur ansehen, Ausgabe testen],
+    )
+  ],
+  flow-card([QR-CODE], height: 7.05cm, inset: 14pt)[
+    #align(center + horizon)[
+      #box(fill: white, inset: 11pt, radius: 12pt)[
+        #image("assets/playground-qr.svg", width: 3.6cm)
+      ]
+      #v(-0.7em)
+      #text(size: 11.8pt, fill: text-muted)[Direkt auf dem iPad oder Handy öffnen]
+    ]
+  ],
+)
+
 #let evaluation-visual() = grid(
   columns: (1fr, 1fr),
   gutter: 14pt,
-  flow-card([WIRD LEICHTER], height: 4.95cm)[
+  flow-card([WIRD LEICHTER], height: 5.55cm)[
     #stack(
-      spacing: 8pt,
+      spacing: 10pt,
       compact-pill([ein gemeinsames Ziel], tone: rgb("#8ec07c"), fill-color: rgb("#112030")),
       compact-pill([weniger Plattformdetails], tone: rgb("#8ec07c"), fill-color: rgb("#112030")),
       compact-pill([Backend überschaubarer], tone: rgb("#8ec07c"), fill-color: rgb("#112030")),
     )
   ],
-  flow-card([BLEIBT SCHWIERIG], height: 4.95cm)[
+  flow-card([BLEIBT SCHWIERIG], height: 5.55cm)[
     #stack(
-      spacing: 8pt,
+      spacing: 10pt,
       compact-pill([Lexer und Parser], tone: rgb("#ffb454"), fill-color: rgb("#112030")),
       compact-pill([Fehlerbehandlung], tone: rgb("#ffb454"), fill-color: rgb("#112030")),
       compact-pill([Sprachdesign und Logik], tone: rgb("#ffb454"), fill-color: rgb("#112030")),
@@ -440,6 +473,55 @@
     #text(size: 28pt, fill: accent)[Ja.]
     #v(0.24em)
     #text(size: 14pt, fill: text-muted)[Mit WebAssembly realistischer, aber nicht plötzlich einfach.]
+  ]
+]
+
+#let source-line(author, title) = [
+  #text(size: 11.2pt, weight: "bold", fill: text-main)[#author]
+  #text(size: 10.6pt, fill: text-muted)[: #title]
+]
+
+#let sources-visual() = flow-card([QUELLEN AUS DER FACHARBEIT], width: 94%, inset: 14pt)[
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 16pt,
+    [
+      #stack(
+        spacing: 7pt,
+        source-line([WebAssembly Community Group], [WebAssembly Core Specification]),
+        source-line([W3C], [WebAssembly Core Specification]),
+        source-line([MDN Web Docs], [WebAssembly concepts]),
+        source-line([MDN Web Docs], [Understanding WebAssembly text format]),
+        source-line([IBM], [Was ist ein Compiler?]),
+        source-line([GNU Project], [Overall Options (GCC)]),
+        source-line([Rust Compiler Development Guide], [Overview of the compiler]),
+      )
+    ],
+    [
+      #stack(
+        spacing: 7pt,
+        source-line([Rust Compiler Development Guide], [Lexing and parsing]),
+        source-line([Crafting Interpreters], [Scanning]),
+        source-line([Crafting Interpreters], [Parsing Expressions]),
+        source-line([LLVM Project], [LLVM Language Reference Manual]),
+        source-line([Bytecode Alliance], [wasmtime crate documentation]),
+        source-line([Bytecode Alliance], [Hello, world! - Wasmtime]),
+      )
+    ],
+  )
+  #v(0.45em)
+  #align(center + horizon)[
+    #text(size: 12pt, fill: accent, weight: "bold")[
+      Ansonsten habe ich mich in der Präsentation auf meinen Selbstversuch bezogen.
+    ]
+  ]
+]
+
+#let thanks-visual() = box(width: 100%, height: 62%)[
+  #align(center + horizon)[
+    #text(size: 28pt, fill: text-muted, tracking: 0.08em)[ABSCHLUSS]
+    #v(0.24em)
+    #text(size: 40pt, weight: "bold", fill: text-main)[Danke fürs Zuhören]
   ]
 ]
 
@@ -529,7 +611,7 @@
     outline-card([01 Einstieg], ([Publikumsfrage], [Motivation], [Leitfrage])),
     outline-card([02 Grundlagen], ([Compiler], [Interpreter], [WebAssembly])),
     outline-card([03 Selbstversuch], ([Sprache], [Lexer bis WAT], [Ausführung])),
-    outline-card([04 Bewertung], ([Werkzeuge], [Ergebnis], [Fazit])),
+    outline-card([04 Bewertung], ([Playground], [Werkzeuge], [Ergebnis], [Fazit])),
   )
 ]
 
@@ -987,6 +1069,31 @@ Ausgabe: 12
 = Bewertung <touying:hidden>
 
 // Ziel der Folie:
+// - den Browser-Playground als praktisches Ergebnis zeigen
+// - Übergang von Compiler-Theorie zu benutzbarem Demo-Werkzeug schaffen
+// Sprechpunkte:
+// - ich habe nicht nur lokal mit Wasmtime getestet
+// - es gibt auch einen Browser-Playground für das Projekt
+// - dort kann man Code eingeben und direkt kompilieren
+// - zusätzlich sieht man Tokens, AST und WAT
+// - das macht den Compiler greifbarer und vorführbar
+// Beispiele / mögliche Formulierungen:
+// - damit kann man die Pipeline live ansehen, ohne lokal etwas zu installieren
+// - der Playground ist eher Demo- und Lernwerkzeug als vollwertige IDE
+// Kürzbar:
+// - letzter Satz zur IDE-Abgrenzung
+== Browser-Playground
+
+#bullet-list((
+  [Compiler auch direkt im Browser nutzbar],
+  [Quelltext, Tokens, AST und WAT an einem Ort],
+  [QR-Code führt direkt zur Demo],
+))
+
+#v(0.38em)
+#playground-visual()
+
+// Ziel der Folie:
 // - Werkzeugentscheidung begründen
 // - Rust nicht zu groß machen, aber sinnvoll verankern
 // Sprechpunkte:
@@ -1061,3 +1168,11 @@ Ausgabe: 12
 
 #v(0.42em)
 #final-visual()
+
+== Quellen
+
+#sources-visual()
+
+== Danke fürs Zuhören
+
+#thanks-visual()
