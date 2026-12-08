@@ -34,12 +34,10 @@ Zusätzlich behandelt die schriftliche Ausarbeitung die theoretischen Grundlagen
 ├── infos/                # Zusätzliche Informationen und Materialien
 ├── fonts/                # Schriftarten für das Typst-Dokument
 ├── vendor/               # Externe Abhängigkeiten
+├── build/                # Lokal erzeugte PDFs (nicht versioniert)
 │
 ├── facharbeit.typ        # Hauptdatei der Facharbeit (Typst)
 ├── bibliography.yaml     # Quellenverzeichnis
-├── facharbeit.pdf        # Kompilierte Facharbeit
-│
-├── *.eres                # Beispielprogramme der eigenen Sprache
 ├── Cargo.toml            # Rust-Projektdefinition
 ```
 
@@ -69,8 +67,8 @@ Der Compiler ist in Rust implementiert und folgt der klassischen Compilerpipelin
 Beispielprogramm:
 
 ```
-factorial.eres
-add.eres
+examples/factorial.eres
+examples/add.eres
 ```
 
 ---
@@ -88,13 +86,18 @@ cargo install typst-cli
 Facharbeit kompilieren:
 
 ```
-typst compile facharbeit.typ
+mkdir -p build
+typst compile facharbeit.typ build/facharbeit.pdf
+typst compile presentation.typ build/presentation.pdf
+typst compile presenter_cards.typ build/presenter_cards.pdf
 ```
 
-Ergebnis:
+Die PDFs werden in `build/` geschrieben und bleiben lokal:
 
 ```
-facharbeit.pdf
+build/facharbeit.pdf
+build/presentation.pdf
+build/presenter_cards.pdf
 ```
 
 ---

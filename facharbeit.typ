@@ -104,9 +104,9 @@
   #it
 ]
 #set page(margin: 0pt, numbering: none)
-#image("formblaetter.pdf", page: 1, width: 100%, height: 100%)
+#image("infos/formblaetter.pdf", page: 1, width: 100%, height: 100%)
 #pagebreak()
-#image("formblaetter.pdf", page: 2, width: 100%, height: 100%)
+#image("infos/formblaetter.pdf", page: 2, width: 100%, height: 100%)
 #pagebreak()
 #set page(
   paper: "a4",
@@ -212,7 +212,7 @@ WebAssembly wird in Modulen verpackt, die Funktionen, Speicher, Tabellen sowie I
 
 Hier ist ein Beispiel für Quellcode in unserer eigenen Sprache, der eine einfache Addition durchführt, sowie das daraus generierte WebAssembly-Textformat (WAT). Das Beispiel zeigt, wie eine Funktion `add` definiert wird, die zwei Ganzzahlen addiert, und eine `main`-Funktion, die diese Addition ausführt und das Ergebnis über eine Host-Import-Funktion `print` ausgibt.
 
-#figure(kind: "code", caption: [Programmbeispiel: Addition in eigener Sprache (Quelle: add.eres)])[
+#figure(kind: "code", caption: [Programmbeispiel: Addition in eigener Sprache (Quelle: examples/add.eres)])[
   #code-box[
 ```rust
 fn add(a, b) -> Int {
@@ -229,7 +229,7 @@ fn main(){
 
 Aus diesem Beispielprogramm wird folgendes WAT generiert, das die gleiche Logik in WebAssembly-Textformat darstellt. Es definiert die Funktion `add`, die zwei `i64`-Parameter entgegennimmt und deren Summe zurückgibt, sowie die `main`-Funktion, die `add(7, 5)` aufruft und das Ergebnis mit der importierten Funktion `print_i64` ausgibt.
 
-#figure(kind: "code", caption: [Generiertes WAT zum Additionsbeispiel (aus `add.eres`)])[
+#figure(kind: "code", caption: [Generiertes WAT zum Additionsbeispiel (aus `examples/add.eres`)])[
   #code-box[
 ```rust
 (module
@@ -609,7 +609,7 @@ Die Ausführung eines Programms in dieser Programmiersprache startet also immer 
 === Beispielprogramm: Fakultät
 Hier ein Beispielprogramm, das die Fakultät einer Zahl berechnet. Es zeigt die Verwendung von Funktionen, Rekursion und die Ausgabe über die `print`-Funktion. Das Programm definiert eine Funktion `fact`, die die Fakultät berechnet, und eine `main`-Funktion, die `fact(10)` aufruft und das Ergebnis ausgibt.
 
-#figure(kind: "code", caption: [Programmbeispiel: Fakultät (Quelle: factorial.eres)])[
+#figure(kind: "code", caption: [Programmbeispiel: Fakultät (Quelle: examples/factorial.eres)])[
   #code-box[
 ```rust
 fn fact(n) -> Int {
@@ -628,7 +628,7 @@ fn main(){
 ]
 ]
 
-Wenn man dieses Programm mit `cargo run -- factorial.eres` ausführt, wird die Ausgabe `3628800` (die Fakultät von 10) in der Konsole angezeigt, was die korrekte Funktion des Compilers und der Laufzeit bestätigt.
+Wenn man dieses Programm mit `cargo run -- examples/factorial.eres` ausführt, wird die Ausgabe `3628800` (die Fakultät von 10) in der Konsole angezeigt, was die korrekte Funktion des Compilers und der Laufzeit bestätigt.
 
 == Eigener Beitrag und verwendete Tools
 Die Eigenleistung umfasst die vollständige Implementierung eines Mini-Compilers von der Quelltextanalyse (Lexer, Parser) über die Codegenerierung bis zur Ausführung des generierten WASM-Codes. Die Sprachsyntax wurde von mir definiert, und alle Komponenten des Compilers wurden eigenständig entwickelt. Zusätzlich habe ich Testfälle erstellt, um die Funktionalität von Lexer, Parser und der Laufzeit zu validieren.
@@ -641,7 +641,7 @@ Token-Ausgabe (zeigt die Arbeit des Lexers):
 #figure(kind: "code", caption: [CLI: Token-Stream prüfen (`--print-tokens`)])[
   #code-box[
 ```bash
-$ cargo run -- add.eres --print-tokens
+$ cargo run -- examples/add.eres --print-tokens
 Tokens:
 [
   Token { kind: Fn, ... },
@@ -658,7 +658,7 @@ AST-Ausgabe (zeigt die vom Parser erzeugte Baumstruktur):
 #figure(kind: "code", caption: [CLI: AST prüfen (`--print-ast`)])[
   #code-box[
 ```bash
-$ cargo run -- add.eres --print-ast
+$ cargo run -- examples/add.eres --print-ast
 AST:
 Program {
   functions: [
@@ -674,7 +674,7 @@ WAT-Ausgabe (zeigt die Codegen-Ausgabe als WebAssembly-Text):
 #figure(kind: "code", caption: [CLI: WAT prüfen (`--print-wat`)])[
   #code-box[
 ```bash
-$ cargo run -- add.eres --print-wat
+$ cargo run -- examples/add.eres --print-wat
 Generated WAT:
 (module
   (import "env" "print_i64" ...)
@@ -701,19 +701,19 @@ Generated WAT:
 //     [Tatsächliches Ergebnis],
 //     [Bewertung],
 //   ),
-//   [`add.eres` (`--print-tokens`)],
+//   [`examples/add.eres` (`--print-tokens`)],
 //   [Tokenfolge vollständig, inkl. `EOF`],
 //   [Tokenfolge entspricht Erwartung],
 //   [ok],
-//   [`add.eres` (`--print-ast`)],
+//   [`examples/add.eres` (`--print-ast`)],
 //   [AST mit `add` und `main` korrekt aufgebaut],
 //   [AST-Struktur wie erwartet],
 //   [ok],
-//   [`add.eres` (`--print-wat`)],
+//   [`examples/add.eres` (`--print-wat`)],
 //   [WAT-Modul mit Import/Export und aufrufbarer `main`],
 //   [WAT wird erzeugt, Ausführung liefert `12`],
 //   [ok],
-//   [`factorial.eres` (Ausführung)],
+//   [`examples/factorial.eres` (Ausführung)],
 //   [rekursive Fakultät für `10` ergibt `3628800`],
 //   [Konsolenausgabe `3628800`],
 //   [ok],
@@ -782,7 +782,7 @@ Für die Facharbeit wurde KI als unterstützendes Hilfsmittel für Strukturierun
 #pagebreak()
 
 #set page(margin: 0pt, numbering: none)
-#image("formblaetter.pdf", page: 3, width: 100%, height: 100%)
+#image("infos/formblaetter.pdf", page: 3, width: 100%, height: 100%)
 #pagebreak()
 
 #set page(
@@ -800,7 +800,7 @@ Für die Facharbeit wurde KI als unterstützendes Hilfsmittel für Strukturierun
   target: heading.where(level: 2).after(<appendix-code-start>),
 )
 
-#source-file("factorial.eres", lang: "rust")
+#source-file("examples/factorial.eres", lang: "rust")
 #source-file("src/ast.rs", lang: "rust")
 #source-file("src/lexer.rs", lang: "rust")
 #source-file("src/main.rs", lang: "rust")

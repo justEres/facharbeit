@@ -1061,7 +1061,7 @@ call print
 #v(0.3em)
 #code-example(width: 58%)[
 ```bash
-cargo run -- add.eres
+cargo run -- examples/add.eres
 Ausgabe: 12
 ```
 ]
