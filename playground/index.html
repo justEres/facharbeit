@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Eres Playground</title>
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=4">
   </head>
   <body>
     <div class="page-shell">
       <header class="hero">
-        <p class="eyebrow">Browser Playground</p>
-        <h1>Eres Playground</h1>
+        <p class="eyebrow">ERES</p>
+        <h1>Playground</h1>
+        <p class="hero-note">A small compiler, running in your browser</p>
       </header>
 
       <main class="workspace">
@@ -26,16 +27,16 @@
               <span>Main arguments</span>
               <input id="main-args" type="text" placeholder="e.g. 7, 5">
             </label>
-          </div>
 
-          <div class="actions">
-            <button id="compile-button" type="button">Compile</button>
-            <button id="run-button" type="button">Run</button>
-          </div>
+            <div class="actions">
+              <button id="compile-button" type="button">Compile</button>
+              <button id="run-button" type="button">Run</button>
+            </div>
 
-          <div class="status-strip">
-            <span id="compiler-status">Loading compiler...</span>
-            <span id="main-arity">main arity: -</span>
+            <div class="status-strip">
+              <span id="compiler-status">Loading compiler...</span>
+              <span id="main-arity">main arity: -</span>
+            </div>
           </div>
         </section>
 
@@ -61,8 +62,9 @@
           <div class="panel-heading">
             <h2>Inspector</h2>
             <div class="ast-zoom-controls">
+              <span class="ast-gesture-hint">Scroll to zoom · drag to pan</span>
               <button id="ast-zoom-out" type="button" title="Zoom out">-</button>
-              <button id="ast-zoom-reset" type="button" title="Reset zoom">100%</button>
+              <button id="ast-zoom-reset" type="button" title="Fit tree width">100%</button>
               <button id="ast-zoom-in" type="button" title="Zoom in">+</button>
             </div>
           </div>
@@ -87,8 +89,9 @@
       </main>
     </div>
 
+    <script src="./vendor/d3-flextree/d3-flextree.min.js?v=4"></script>
     <script src="./vendor/highlightjs/highlight.min.js"></script>
     <script src="./vendor/highlightjs/wasm-browser.min.js"></script>
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="./app.js?v=6"></script>
   </body>
 </html>

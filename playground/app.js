@@ -2,102 +2,96 @@ import init, { compile_playground } from "./pkg/facharbeit.js";
 
 const examples = {
   TinyPrint: {
-    source: `// This is the smallest useful program in the playground.
-// It calls print with one integer so you can inspect a very short token stream.
+    source: `// Kleines Beispiel für Compiler, Tokens und Ausgabe.
 fn main() {
-    // Print the number 7.
+    // Gibt die Zahl 7 aus.
     print(7);
-    // Stop the program.
+    // Beendet das Programm.
     return;
 }
 `,
     args: "",
   },
   NestedMath: {
-    source: `// This example is intentionally heavy on nested arithmetic.
-// Its main purpose is to make the AST and WAT views visually interesting.
+    source: `// Verschachtelter Ausdruck mit mehreren Rechenschritten.
 fn main() {
-    // Build a deeply nested arithmetic expression step by step in one line.
     let result = ((3 + 4) * (10 - 2)) + ((18 / 3) * (5 + (2 * 2)));
-    // Print the final value so the runtime output is easy to verify.
+    // Gibt das Ergebnis aus.
     print(result);
-    // End the program.
+    // Beendet das Programm.
     return;
 }
 `,
     args: "",
   },
   Factorial: {
-    source: `// This is the classic recursive factorial example.
-// It demonstrates recursion, comparison, multiplication, and nested calls.
+    source: `// Berechnet eine Fakultät mit Rekursion und Fallunterscheidung.
 fn fact(n) -> Int {
-    // If n is 1 or smaller, the factorial is 1.
+    // Abbruchfall für n kleiner oder gleich 1.
     if (n <= 1) {
         return 1;
     } else {
-        // Otherwise multiply n by factorial(n - 1).
+        // Rekursiver Schritt: n mal (n - 1)!
         return n * fact(n - 1);
     }
 }
 
 fn main() {
-    // Print 10! so the result is large enough to feel impressive.
+    // Gibt 10! aus.
     print(fact(10));
-    // End the program.
+    // Beendet das Programm.
     return;
 }
 `,
     args: "",
   },
   FunctionChain: {
-    source: `// This example uses several small functions that call each other.
-// It is useful for understanding how function calls are wired through the compiler.
+    source: `// Mehrere kleine Funktionen reichen ihre Ergebnisse weiter.
 fn add(a, b) -> Int {
-    // Return the sum of a and b.
+    // Addiert zwei Zahlen.
     return a + b;
 }
 
 fn double_value(n) -> Int {
-    // Double n by reusing add.
+    // Verdoppelt n mit add.
     return add(n, n);
 }
 
 fn square(n) -> Int {
-    // Multiply n by itself.
+    // Multipliziert n mit sich selbst.
     return n * n;
 }
 
 fn pipeline(n) -> Int {
-    // First double the input, then square the result, then add 3.
+    // Verdoppelt n, quadriert das Ergebnis und addiert 3.
     return square(double_value(n)) + 3;
 }
 
 fn main() {
-    // Print the result of the whole pipeline for the input 5.
+    // Gibt das Ergebnis für den Eingabewert 5 aus.
     print(pipeline(5));
-    // End the program.
+    // Beendet das Programm.
     return;
 }
 `,
     args: "",
   },
   NumberClassifier: {
-    source: `// This program classifies a number into several named buckets.
-// It is longer on purpose so the generated WAT has more structure to inspect.
+    source: `// Ordnet Zahlen anhand verschachtelter Bedingungen einer Klasse zu.
 fn classify(n) -> Int {
-    // Return 100 for very small numbers.
+    // Kleinste Zahlen erhalten den Wert 100.
     if (n <= 2) {
         return 100;
     } else {
-        // Return 200 for numbers up to 5.
+        // Zahlen bis 5 erhalten den Wert 200.
         if (n <= 5) {
             return 200;
         } else {
-            // Return 300 for numbers up to 10.
+            // Zahlen bis 10 erhalten den Wert 300.
             if (n <= 10) {
                 return 300;
             } else {
-                // Return 400 for anything larger.
+                // Größere Zahlen erhalten den Wert 400.
                 return 400;
             }
         }
@@ -105,24 +99,23 @@ fn classify(n) -> Int {
 }
 
 fn score(a, b, c) -> Int {
-    // Add the classifications of three different values.
+    // Addiert die Klassenwerte dreier Zahlen.
     return classify(a) + classify(b) + classify(c);
 }
 
 fn main() {
-    // Print a combined score built from three separate classifications.
+    // Gibt den Gesamtwert für 1, 4 und 12 aus.
     print(score(1, 4, 12));
-    // End the program.
+    // Beendet das Programm.
     return;
 }
 `,
     args: "",
   },
   MiniToolkit: {
-    source: `// This is the largest demo program in the playground.
-// It combines recursion, multiple helper functions, nested calls, and many expressions.
+    source: `// Größeres Beispiel mit Bedingungen, Rekursion und Funktionsaufrufen.
 fn max(a, b) -> Int {
-    // Return the larger of the two inputs.
+    // Gibt den größeren Wert zurück.
     if (a >= b) {
         return a;
     } else {
@@ -131,7 +124,7 @@ fn max(a, b) -> Int {
 }
 
 fn min(a, b) -> Int {
-    // Return the smaller of the two inputs.
+    // Gibt den kleineren Wert zurück.
     if (a <= b) {
         return a;
     } else {
@@ -140,12 +133,12 @@ fn min(a, b) -> Int {
 }
 
 fn clamp(value, low, high) -> Int {
-    // Keep value inside the interval from low to high.
+    // Begrenzt value auf den Bereich von low bis high.
     return min(max(value, low), high);
 }
 
 fn triangular(n) -> Int {
-    // Compute 1 + 2 + ... + n recursively.
+    // Berechnet 1 + 2 + ... + n rekursiv.
     if (n <= 1) {
         return 1;
     } else {
@@ -154,33 +147,32 @@ fn triangular(n) -> Int {
 }
 
 fn weighted_value(a, b, c) -> Int {
-    // Mix three inputs with different weights.
+    // Gewichtet drei Eingaben unterschiedlich.
     return (a * 3) + (b * 2) + c;
 }
 
 fn final_score(seed) -> Int {
-    // Build a larger expression from several helper functions.
+    // Verknüpft mehrere Hilfsfunktionen.
     return clamp(weighted_value(seed, triangular(4), max(seed + 5, 9)), 10, 80);
 }
 
 fn main() {
-    // Print the final score for the seed value 6.
+    // Gibt das Ergebnis für den Startwert 6 aus.
     print(final_score(6));
-    // End the program.
+    // Beendet das Programm.
     return;
 }
 `,
     args: "",
   },
   BranchingShowcase: {
-    source: `// This example focuses on boolean-style comparisons and nested decisions.
-// It is useful when you want to inspect how conditions appear in the AST and WAT.
+    source: `// Vergleicht mehrere Werte und wählt abhängig davon ein Ergebnis.
 fn choose(a, b, c) -> Int {
-    // If a is the largest value, return a special code.
+    // Wenn a am größten ist, wird ein eigener Wert zurückgegeben.
     if ((a > b) == (a > c)) {
         return a + 100;
     } else {
-        // Otherwise compare b and c and return a different code.
+        // Sonst werden b und c miteinander verglichen.
         if (b > c) {
             return b + 200;
         } else {
@@ -190,9 +182,9 @@ fn choose(a, b, c) -> Int {
 }
 
 fn main() {
-    // Print the chosen result for three concrete inputs.
+    // Gibt das Ergebnis für 4, 9 und 7 aus.
     print(choose(4, 9, 7));
-    // End the program.
+    // Beendet das Programm.
     return;
 }
 `,
@@ -211,6 +203,7 @@ const mainArity = document.querySelector("#main-arity");
 const runtimeOutput = document.querySelector("#runtime-output");
 const tokensOutput = document.querySelector("#tokens-output");
 const astOutput = document.querySelector("#ast-output");
+const inspectorPanel = document.querySelector(".inspector-panel");
 const watCode = document.querySelector("#wat-code");
 const paneDivider = document.querySelector("#pane-divider");
 const astZoomOutButton = document.querySelector("#ast-zoom-out");
@@ -224,6 +217,21 @@ let lastCompilation = null;
 let astZoom = 1;
 let astBaseWidth = 0;
 let astBaseHeight = 0;
+let astRootX = 0;
+const AST_NODE_HEIGHT = 68;
+const AST_LEVEL_GAP = 40;
+const AST_FUNCTION_SPACING = 40;
+const AST_FUNCTION_PALETTE = [
+  { fill: "#18344b", stroke: "#68a3d0" },
+  { fill: "#183a34", stroke: "#5aa993" },
+  { fill: "#49331f", stroke: "#cf995c" },
+  { fill: "#352743", stroke: "#a37bd0" },
+  { fill: "#482b35", stroke: "#cb7d91" },
+  { fill: "#39411f", stroke: "#a8b95f" },
+  { fill: "#233b48", stroke: "#6aa8bc" },
+  { fill: "#47342c", stroke: "#c08c69" },
+];
+let astFunctionColors = new Map();
 
 function escapeHtml(value) {
   return value
@@ -315,178 +323,183 @@ function parseArgs(rawValue, expectedCount) {
   });
 }
 
-function tokenKindToLabel(kind) {
-  if (typeof kind === "string") {
-    return kind;
-  }
-
-  const [[variant, value]] = Object.entries(kind);
-  return `${variant}: ${value}`;
-}
-
-function formatTokenTitle(token, source) {
-  const lexeme = formatTokenLexeme(token, source);
-
-  if (typeof token.kind === "string") {
-    if (["Fn", "If", "Else", "While", "Return", "Let", "IntType", "EOF"].includes(token.kind)) {
-      return token.kind;
-    }
-    return `${token.kind} ${lexeme}`;
-  }
-
-  const [[variant]] = Object.entries(token.kind);
-  if (variant === "Ident" || variant === "Int") {
-    return `${variant}: ${lexeme}`;
-  }
-
-  return `${tokenKindToLabel(token.kind)} ${lexeme}`;
-}
-
 function tokenKindToCategory(kind) {
-  if (typeof kind === "string") {
-    if (["Let", "Fn", "If", "Else", "While", "Return"].includes(kind)) {
-      return "keyword";
-    }
-    if (["Ident", "Int"].includes(kind)) {
-      return "literal";
-    }
-    if (["LParen", "RParen", "LBrace", "RBrace", "Semicolon", "Comma", "Colon", "Arrow"].includes(kind)) {
-      return "delimiter";
-    }
-    if (["IntType"].includes(kind)) {
-      return "type";
-    }
+  const name = typeof kind === "string" ? kind : Object.keys(kind)[0];
+
+  if (["Let", "Fn", "If", "Else", "While", "Return"].includes(name)) {
+    return "keyword";
+  }
+
+  if (["Ident", "Int"].includes(name)) {
+    return "literal";
+  }
+
+  if (["LParen", "RParen", "LBrace", "RBrace", "Semicolon", "Comma", "Colon"].includes(name)) {
+    return "delimiter";
+  }
+
+  if (["IntType"].includes(name)) {
+    return "type";
+  }
+
+  if (["Plus", "Minus", "Star", "Slash", "Percentage", "Equal", "EqualEqual", "NotEqual", "Less", "LessEqual", "Greater", "GreaterEqual", "Arrow"].includes(name)) {
     return "symbol";
   }
 
-  const [variant] = Object.keys(kind);
-  if (variant === "Ident" || variant === "Int") {
-    return "literal";
-  }
-  return tokenKindToCategory(variant);
+  return "delimiter";
 }
 
-function formatTokenLexeme(token, source) {
-  const raw = source.slice(token.span.start, token.span.end);
-  if (raw.length === 0) {
+function formatTokenLexeme(token, sourceBytes, decoder) {
+  if (token.span.start === token.span.end) {
     return "EOF";
   }
 
-  return JSON.stringify(raw);
+  return decoder.decode(sourceBytes.subarray(token.span.start, token.span.end));
+}
+
+function sourceLineForByteOffset(lineStarts, byteOffset) {
+  let low = 0;
+  let high = lineStarts.length;
+
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2);
+    if (lineStarts[middle] <= byteOffset) {
+      low = middle + 1;
+    } else {
+      high = middle;
+    }
+  }
+
+  return Math.max(1, low);
+}
+
+function tokenKindName(kind) {
+  return typeof kind === "string" ? kind : Object.keys(kind)[0];
+}
+
+function tokenKindLabel(kind) {
+  const labels = {
+    Fn: "Keyword",
+    Let: "Keyword",
+    If: "Keyword",
+    Else: "Keyword",
+    While: "Keyword",
+    Return: "Keyword",
+    Ident: "Identifier",
+    Int: "Integer",
+    IntType: "Type",
+    EOF: "End",
+    LParen: "Delimiter",
+    RParen: "Delimiter",
+    LBrace: "Delimiter",
+    RBrace: "Delimiter",
+    Semicolon: "Delimiter",
+    Comma: "Delimiter",
+    Colon: "Delimiter",
+    Arrow: "Operator",
+  };
+  const name = tokenKindName(kind);
+  return labels[name] ?? (tokenKindToCategory(kind) === "symbol" ? "Operator" : name);
 }
 
 function renderTokens(tokens) {
   tokensOutput.innerHTML = "";
-  const source = sourceEditor.value;
+  const sourceBytes = new TextEncoder().encode(sourceEditor.value);
+  const decoder = new TextDecoder();
+  const lineStarts = [0];
+  for (let index = 0; index < sourceBytes.length; index += 1) {
+    if (sourceBytes[index] === 10) {
+      lineStarts.push(index + 1);
+    }
+  }
 
   const list = document.createElement("div");
   list.className = "token-list";
+  const lines = new Map();
 
   for (const token of tokens) {
+    const lineNumber = sourceLineForByteOffset(lineStarts, token.span.start);
+    let line = lines.get(lineNumber);
+    if (!line) {
+      line = document.createElement("div");
+      line.className = "token-line";
+      line.dataset.line = String(lineNumber);
+      lines.set(lineNumber, line);
+    }
+
     const item = document.createElement("article");
     item.className = `token-card token-card-${tokenKindToCategory(token.kind)}`;
 
     const kind = document.createElement("div");
     kind.className = "token-card-kind";
-    kind.textContent = formatTokenTitle(token, source);
+    kind.textContent = tokenKindLabel(token.kind);
+
+    const lexeme = document.createElement("div");
+    lexeme.className = "token-card-lexeme";
+    lexeme.textContent = formatTokenLexeme(token, sourceBytes, decoder);
 
     const span = document.createElement("div");
     span.className = "token-card-span";
     span.textContent = `${token.span.start}..${token.span.end}`;
 
-    item.append(kind, span);
-    list.append(item);
+    item.append(kind, lexeme, span);
+    line.append(item);
+  }
+
+  for (const [lineNumber, tokensOnLine] of lines) {
+    const row = document.createElement("div");
+    row.className = "token-line-row";
+
+    const number = document.createElement("span");
+    number.className = "token-line-number";
+    number.textContent = String(lineNumber);
+
+    row.append(number, tokensOnLine);
+    list.append(row);
   }
 
   tokensOutput.append(list);
 }
 
-function describePrimitive(value) {
-  return typeof value === "string" ? `"${value}"` : String(value);
-}
-
 function isVariantObject(entries) {
-  if (entries.length !== 1) {
-    return false;
-  }
-
-  const [key] = entries[0];
-  return /^[A-Z]/.test(key);
+  return entries.length === 1 && /^[A-Z]/.test(entries[0][0]);
 }
 
 function opLabel(op) {
   const names = {
-    Add: "+",
-    Sub: "-",
-    Mul: "*",
-    Div: "/",
-    Eq: "==",
-    NotEq: "!=",
-    Lt: "<",
-    Le: "<=",
-    Gt: ">",
-    Ge: ">=",
+    Add: "+", Sub: "−", Mul: "×", Div: "÷", Eq: "==", NotEq: "!=",
+    Lt: "<", Le: "≤", Gt: ">", Ge: "≥",
   };
   return names[op] ?? op;
 }
 
+function withEdgeLabel(node, edgeLabel) {
+  return { ...node, edgeLabel };
+}
+
 function toDiagramNode(label, value) {
   if (value === null || typeof value !== "object") {
-    return {
-      label,
-      meta: describePrimitive(value),
-      kind: "primitive",
-      children: [],
-    };
+    return { label: label || String(value), meta: "", kind: "primitive", children: [] };
   }
 
   if (Array.isArray(value)) {
-    if (label === "functions") {
-      return {
-        label: "functions",
-        meta: `[${value.length}]`,
-        kind: "group",
-        children: value.map((child, index) => {
-          if (child && typeof child === "object" && typeof child.name === "string") {
-            return toDiagramNode(`function ${child.name}`, child);
-          }
-          return toDiagramNode(`function ${index + 1}`, child);
-        }),
-      };
-    }
-
-    if (label === "params") {
-      return {
-        label: "params",
-        meta: `[${value.length}]`,
-        kind: "group",
-        children: value.map((child, index) => ({
-          label: String(child),
-          meta: "param",
-          kind: "param",
-          edgeLabel: `param ${index + 1}`,
-          children: [],
-        })),
-      };
-    }
-
-    if (label === "body" || label === "then" || label === "else") {
-      return {
-        label,
-        meta: `[${value.length}]`,
-        kind: "group",
-        children: value.map((child, index) => ({
-          ...toDiagramNode("", child),
-          edgeLabel: `${label} ${index + 1}`,
-        })),
-      };
-    }
-
     return {
-      label,
-      meta: `[${value.length}]`,
+      label: label || "sequence",
+      meta: `${value.length} items`,
       kind: "group",
-      children: value.map((child, index) => toDiagramNode(String(index), child)),
+      children: value.map((child, index) => withEdgeLabel(toDiagramNode("", child), `${label || "item"} ${index + 1}`)),
+    };
+  }
+
+  // Keep collections and signatures as edge labels or notes; nodes represent AST constructs.
+  if (typeof value.name === "string" && Array.isArray(value.body) && Array.isArray(value.params)) {
+    const returnType = value.return_type === null ? "" : ` → ${typeof value.return_type === "string" ? value.return_type : Object.keys(value.return_type)[0]}`;
+    return {
+      label: value.name,
+      meta: `(${value.params.join(", ")})${returnType}`,
+      kind: "function",
+      functionName: value.name,
+      children: value.body.map((statement, index) => withEdgeLabel(toDiagramNode("", statement), `statement ${index + 1}`)),
     };
   }
 
@@ -497,11 +510,11 @@ function toDiagramNode(label, value) {
     if (variant === "Binary") {
       return {
         label: opLabel(payload.op),
-        meta: "binary",
+        meta: "binary expression",
         kind: "binary",
         children: [
-          { ...toDiagramNode("", payload.left), edgeLabel: "left" },
-          { ...toDiagramNode("", payload.right), edgeLabel: "right" },
+          withEdgeLabel(toDiagramNode("", payload.left), "left"),
+          withEdgeLabel(toDiagramNode("", payload.right), "right"),
         ],
       };
     }
@@ -509,48 +522,36 @@ function toDiagramNode(label, value) {
     if (variant === "Call") {
       return {
         label: payload.name,
-        meta: `call, ${payload.args.length} arg${payload.args.length === 1 ? "" : "s"}`,
+        meta: `${payload.args.length} argument${payload.args.length === 1 ? "" : "s"}`,
         kind: "call",
-        children: payload.args.map((arg, index) => ({
-          ...toDiagramNode("", arg),
-          edgeLabel: `arg ${index + 1}`,
-        })),
+        functionName: payload.name,
+        children: payload.args.map((argument, index) => withEdgeLabel(toDiagramNode("", argument), `argument ${index + 1}`)),
       };
     }
 
     if (variant === "Local") {
-      return {
-        label: payload,
-        meta: "local",
-        kind: "local",
-        children: [],
-      };
+      return { label: payload, meta: "identifier", kind: "local", children: [] };
     }
 
     if (variant === "Int") {
-      return {
-        label: String(payload),
-        meta: "int",
-        kind: "literal",
-        children: [],
-      };
+      return { label: String(payload), meta: "integer", kind: "literal", children: [] };
     }
 
     if (variant === "Let") {
       return {
-        label: payload.name,
-        meta: "let",
+        label: `let ${payload.name}`,
+        meta: "variable declaration",
         kind: "let",
-        children: [{ ...toDiagramNode("", payload.value), edgeLabel: "value" }],
+        children: [withEdgeLabel(toDiagramNode("", payload.value), "value")],
       };
     }
 
     if (variant === "Return") {
       return {
         label: "return",
-        meta: payload === null ? "void" : "",
+        meta: payload === null ? "no value" : "",
         kind: "return",
-        children: payload === null ? [] : [{ ...toDiagramNode("", payload), edgeLabel: "value" }],
+        children: payload === null ? [] : [withEdgeLabel(toDiagramNode("", payload), "value")],
       };
     }
 
@@ -559,14 +560,16 @@ function toDiagramNode(label, value) {
     }
 
     if (variant === "If") {
+      const thenChildren = payload.then_block.map((statement, index) => withEdgeLabel(toDiagramNode("", statement), `then ${index + 1}`));
+      const elseChildren = payload.else_block.map((statement, index) => withEdgeLabel(toDiagramNode("", statement), `else ${index + 1}`));
       return {
         label: "if",
-        meta: "control",
+        meta: "branch",
         kind: "control",
         children: [
-          { ...toDiagramNode("", payload.cond), edgeLabel: "cond" },
-          { ...toDiagramNode("then", payload.then_block), edgeLabel: "then" },
-          { ...toDiagramNode("else", payload.else_block), edgeLabel: "else" },
+          withEdgeLabel(toDiagramNode("", payload.cond), "condition"),
+          ...thenChildren,
+          ...elseChildren,
         ],
       };
     }
@@ -574,23 +577,11 @@ function toDiagramNode(label, value) {
     if (variant === "While") {
       return {
         label: "while",
-        meta: "control",
+        meta: "loop",
         kind: "control",
         children: [
-          { ...toDiagramNode("", payload.cond), edgeLabel: "cond" },
-          { ...toDiagramNode("body", payload.body), edgeLabel: "body" },
-        ],
-      };
-    }
-
-    if (variant === "FunctionDecl") {
-      return {
-        label: payload.name ?? "function",
-        meta: "function",
-        kind: "function",
-        children: [
-          toDiagramNode("params", payload.params),
-          toDiagramNode("body", payload.body),
+          withEdgeLabel(toDiagramNode("", payload.cond), "condition"),
+          ...payload.body.map((statement, index) => withEdgeLabel(toDiagramNode("", statement), `body ${index + 1}`)),
         ],
       };
     }
@@ -600,84 +591,143 @@ function toDiagramNode(label, value) {
         label: label ? `${label}: ${variant}` : variant,
         meta: "",
         kind: "variant",
-        children: Object.entries(payload).map(([key, child]) => toDiagramNode(key, child)),
+        children: Object.entries(payload).map(([key, child]) => withEdgeLabel(toDiagramNode(key, child), key)),
       };
     }
 
-    return {
-      label: label ? `${label}: ${variant}` : variant,
-      meta: payload === null ? "null" : describePrimitive(payload),
-      kind: "variant",
-      children: [],
-    };
+    return { label: label ? `${label}: ${variant}` : variant, meta: "", kind: "variant", children: [] };
   }
 
-  if (label.startsWith("function ") && typeof value.name === "string") {
+  if (Array.isArray(value.functions)) {
     return {
-      label: value.name,
-      meta: "function",
-      kind: "function",
-      children: [
-        toDiagramNode("params", value.params),
-        toDiagramNode("body", value.body),
-      ],
+      label: "Program",
+      meta: `${value.functions.length} function${value.functions.length === 1 ? "" : "s"}`,
+      kind: "program",
+      children: value.functions.map((fn, index) => withEdgeLabel(toDiagramNode("", fn), `function ${index + 1}`)),
     };
   }
 
   return {
-    label,
+    label: label || "node",
     meta: "",
     kind: "group",
-    children: entries.map(([key, child]) => toDiagramNode(key, child)),
+    children: entries.map(([key, child]) => withEdgeLabel(toDiagramNode(key, child), key)),
   };
 }
 
-function layoutDiagram(node, depth = 0, state = { nextY: 0, nodes: [], edges: [], maxDepth: 0 }) {
-  const xGap = 250;
-  const yGap = 62;
-  const nodeWidth = 144;
-  const nodeHeight = 46;
+const astMeasureCanvas = document.createElement("canvas");
+const astMeasureContext = astMeasureCanvas.getContext("2d");
 
-  const x = 24 + depth * xGap;
-  state.maxDepth = Math.max(state.maxDepth, depth);
+function measureAstText(text, font) {
+  if (!astMeasureContext) {
+    return text.length * 7;
+  }
+  astMeasureContext.font = font;
+  return astMeasureContext.measureText(text).width;
+}
 
-  if (node.children.length === 0) {
-    const y = 18 + state.nextY * yGap;
-    state.nextY += 1;
-    state.nodes.push({ ...node, x, y, width: nodeWidth, height: nodeHeight });
-    return { x, y, width: nodeWidth, height: nodeHeight };
+function fitAstText(text, maxWidth, font) {
+  if (measureAstText(text, font) <= maxWidth) {
+    return text;
   }
 
-  const childLayouts = node.children.map((child) => layoutDiagram(child, depth + 1, state));
-  const first = childLayouts[0];
-  const last = childLayouts[childLayouts.length - 1];
-  const y = first.y + (last.y - first.y) / 2;
-
-  const current = { ...node, x, y, width: nodeWidth, height: nodeHeight };
-  state.nodes.push(current);
-
-  for (const child of childLayouts) {
-    state.edges.push({
-      x1: x + nodeWidth,
-      y1: y + nodeHeight / 2,
-      x2: child.x,
-      y2: child.y + child.height / 2,
-      label: child.edgeLabel ?? "",
-    });
+  let shortened = text;
+  while (shortened.length > 1 && measureAstText(`${shortened}…`, font) > maxWidth) {
+    shortened = shortened.slice(0, -1);
   }
+  return `${shortened}…`;
+}
 
-  return current;
+function diagramKindLabel(kind) {
+  const labels = {
+    program: "PROGRAM", function: "FUNCTION", call: "CALL", binary: "OPERATOR",
+    control: "CONTROL FLOW", let: "DECLARATION", return: "RETURN",
+    local: "IDENTIFIER", literal: "INTEGER", group: "SEQUENCE",
+  };
+  return labels[kind] ?? String(kind ?? "NODE").toUpperCase();
 }
 
 function renderAst(ast) {
   astOutput.innerHTML = "";
 
-  const astTree = toDiagramNode("Program", ast);
-  const state = { nextY: 0, nodes: [], edges: [], maxDepth: 0 };
-  layoutDiagram(astTree, 0, state);
+  const flextree = window.d3?.flextree;
+  if (!flextree) {
+    astOutput.textContent = "The tree layout library did not load.";
+    return;
+  }
 
-  const width = (state.maxDepth + 1) * 340 + 172;
-  const height = Math.max(state.nextY * 62 + 32, 220);
+  const functions = Array.isArray(ast.functions) ? ast.functions : [];
+  const orderedFunctions = [
+    ...functions.filter((fn) => fn.name === "main"),
+    ...functions.filter((fn) => fn.name !== "main"),
+  ];
+  if (orderedFunctions.length === 0) {
+    astOutput.textContent = "No functions to display.";
+    return;
+  }
+
+  astFunctionColors = new Map(
+    orderedFunctions.map((fn, index) => [fn.name, AST_FUNCTION_PALETTE[index % AST_FUNCTION_PALETTE.length]]),
+  );
+  const astTree = {
+    label: "",
+    meta: "",
+    kind: "root",
+    children: orderedFunctions.map((fn) => toDiagramNode("", fn)),
+  };
+  const nodeSize = (node) => {
+    if (node.data.kind === "root") {
+      node.data.width = 0;
+      node.data.height = 0;
+      node.data.size = [0, 0];
+      return node.data.size;
+    }
+
+    const label = node.data.label || "node";
+    const meta = node.data.meta || "";
+    const kind = diagramKindLabel(node.data.kind);
+    const labelFont = "650 13px ui-sans-serif, system-ui, sans-serif";
+    const metaFont = "10px ui-sans-serif, system-ui, sans-serif";
+    const kindFont = "700 8.5px ui-sans-serif, system-ui, sans-serif";
+    const measured = Math.max(
+      measureAstText(label, labelFont),
+      measureAstText(meta, metaFont),
+      measureAstText(kind, kindFont),
+    );
+    node.data.width = Math.ceil(Math.min(300, Math.max(126, measured + 28)));
+    node.data.height = AST_NODE_HEIGHT;
+    node.data.size = [node.data.width, AST_NODE_HEIGHT + AST_LEVEL_GAP];
+    return node.data.size;
+  };
+
+  const functionBranch = (node) => {
+    let branch = node;
+    while (branch.parent && branch.parent.depth > 0) {
+      branch = branch.parent;
+    }
+    return branch;
+  };
+  const layout = flextree({
+    nodeSize,
+    spacing: (nodeA, nodeB) => {
+      if (functionBranch(nodeA) !== functionBranch(nodeB)) {
+        return AST_FUNCTION_SPACING;
+      }
+      return nodeA.parent === nodeB.parent ? 28 : 20;
+    },
+  });
+  const root = layout.hierarchy(astTree);
+  layout(root);
+
+  const treeNodes = root.descendants().filter((node) => node.depth > 0);
+  const minLeft = Math.min(...treeNodes.map((node) => node.left));
+  const padding = 28;
+  const width = Math.ceil(Math.max(...treeNodes.map((node) => node.right)) - minLeft + padding * 2);
+  const maxDepth = Math.max(...treeNodes.map((node) => node.depth - 1));
+  const height = padding * 2 + maxDepth * (AST_NODE_HEIGHT + AST_LEVEL_GAP) + AST_NODE_HEIGHT;
+  const xFor = (node) => node.x - minLeft + padding;
+  const yFor = (node) => (node.depth - 1) * (AST_NODE_HEIGHT + AST_LEVEL_GAP) + padding;
+  astRootX = xFor(root.children[0]);
   const ns = "http://www.w3.org/2000/svg";
 
   const canvas = document.createElement("div");
@@ -688,25 +738,31 @@ function renderAst(ast) {
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
   svg.setAttribute("width", String(width));
   svg.setAttribute("height", String(height));
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Top-down abstract syntax tree");
 
   const edgeGroup = document.createElementNS(ns, "g");
   edgeGroup.setAttribute("class", "ast-edges");
-  for (const edge of state.edges) {
+  for (const { source, target } of root.links()) {
+    if (source.depth === 0) {
+      continue;
+    }
+
+    const x1 = xFor(source);
+    const y1 = yFor(source) + source.data.height;
+    const x2 = xFor(target);
+    const y2 = yFor(target);
+    const midY = y1 + (y2 - y1) / 2;
     const path = document.createElementNS(ns, "path");
-    const midX = edge.x1 + (edge.x2 - edge.x1) / 2;
-    path.setAttribute(
-      "d",
-      `M ${edge.x1} ${edge.y1} C ${midX} ${edge.y1}, ${midX} ${edge.y2}, ${edge.x2} ${edge.y2}`,
-    );
+    path.setAttribute("d", `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`);
     edgeGroup.append(path);
 
-    if (edge.label) {
+    if (target.data.edgeLabel) {
       const text = document.createElementNS(ns, "text");
-      text.setAttribute("x", String(midX));
-      text.setAttribute("y", String((edge.y1 + edge.y2) / 2 - 6));
-      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("x", String(x1 + (x2 - x1) / 2));
+      text.setAttribute("y", String(y1 + (y2 - y1) * 0.48 - 5));
       text.setAttribute("class", "ast-edge-label");
-      text.textContent = edge.label;
+      text.textContent = target.data.edgeLabel;
       edgeGroup.append(text);
     }
   }
@@ -714,30 +770,53 @@ function renderAst(ast) {
 
   const nodeGroup = document.createElementNS(ns, "g");
   nodeGroup.setAttribute("class", "ast-nodes");
-  for (const node of state.nodes) {
+  for (const treeNode of treeNodes) {
+    const node = treeNode.data;
+    const x = treeNode.left - minLeft + padding;
+    const y = yFor(treeNode);
     const group = document.createElementNS(ns, "g");
-    group.setAttribute("transform", `translate(${node.x}, ${node.y})`);
+    group.setAttribute("transform", `translate(${x}, ${y})`);
     group.setAttribute("class", `ast-node ast-node-${node.kind ?? "default"}`);
+    group.setAttribute("data-depth", String(treeNode.depth - 1));
+    const functionColor = node.functionName ? astFunctionColors.get(node.functionName) : null;
+    if (functionColor) {
+      group.style.setProperty("--function-fill", functionColor.fill);
+      group.style.setProperty("--function-stroke", functionColor.stroke);
+    }
+
+    const title = document.createElementNS(ns, "title");
+    title.textContent = `${diagramKindLabel(node.kind)}: ${node.label}${node.meta ? ` (${node.meta})` : ""}`;
+    group.append(title);
 
     const rect = document.createElementNS(ns, "rect");
     rect.setAttribute("width", String(node.width));
     rect.setAttribute("height", String(node.height));
-    rect.setAttribute("rx", "12");
+    rect.setAttribute("rx", "8");
     group.append(rect);
 
+    const kind = document.createElementNS(ns, "text");
+    kind.setAttribute("x", String(node.width / 2));
+    kind.setAttribute("y", "17");
+    kind.setAttribute("text-anchor", "middle");
+    kind.setAttribute("class", "ast-node-kind");
+    kind.textContent = diagramKindLabel(node.kind);
+    group.append(kind);
+
     const label = document.createElementNS(ns, "text");
-    label.setAttribute("x", "12");
-    label.setAttribute("y", "20");
+    label.setAttribute("x", String(node.width / 2));
+    label.setAttribute("y", node.meta ? "39" : "37");
+    label.setAttribute("text-anchor", "middle");
     label.setAttribute("class", "ast-node-label");
-    label.textContent = node.label;
+    label.textContent = fitAstText(node.label || "node", node.width - 24, "650 13px ui-sans-serif, system-ui, sans-serif");
     group.append(label);
 
     if (node.meta) {
       const meta = document.createElementNS(ns, "text");
-      meta.setAttribute("x", "12");
-      meta.setAttribute("y", "34");
+      meta.setAttribute("x", String(node.width / 2));
+      meta.setAttribute("y", "55");
+      meta.setAttribute("text-anchor", "middle");
       meta.setAttribute("class", "ast-node-meta");
-      meta.textContent = node.meta;
+      meta.textContent = fitAstText(node.meta, node.width - 24, "10px ui-sans-serif, system-ui, sans-serif");
       group.append(meta);
     }
 
@@ -779,6 +858,19 @@ function applyAstZoom() {
   diagram.style.transform = `scale(${astZoom})`;
 }
 
+function fitAstToPane() {
+  if (!astBaseWidth || !astBaseHeight) {
+    return;
+  }
+
+  const width = Math.max(1, astOutput.clientWidth - 40);
+  astZoom = Math.max(0.35, Math.min(1, width / astBaseWidth));
+  applyAstZoom();
+  const rootScrollLeft = astRootX * astZoom - astOutput.clientWidth / 2;
+  astOutput.scrollLeft = Math.max(0, Math.min(rootScrollLeft, astOutput.scrollWidth - astOutput.clientWidth));
+  astOutput.scrollTop = 0;
+}
+
 function setAstZoom(nextZoom, focusClientX = null, focusClientY = null) {
   const previousZoom = astZoom;
   const clampedZoom = Math.max(0.35, Math.min(3, nextZoom));
@@ -812,6 +904,8 @@ function writeCompileOutputs(result) {
 }
 
 function activateTab(tabName) {
+  inspectorPanel.classList.toggle("show-ast-tools", tabName === "ast");
+
   for (const button of tabButtons) {
     const isActive = button.dataset.tab === tabName;
     button.classList.toggle("is-active", isActive);
@@ -820,6 +914,10 @@ function activateTab(tabName) {
 
   for (const panel of tabPanels) {
     panel.classList.toggle("is-active", panel.dataset.panel === tabName);
+  }
+
+  if (tabName === "ast") {
+    requestAnimationFrame(fitAstToPane);
   }
 }
 
@@ -948,7 +1046,7 @@ astZoomInButton.addEventListener("click", () => {
 });
 
 astZoomResetButton.addEventListener("click", () => {
-  setAstZoom(1);
+  fitAstToPane();
 });
 
 let astPanState = null;
@@ -1000,11 +1098,14 @@ astOutput.addEventListener(
       return;
     }
 
-    if (event.ctrlKey || event.metaKey) {
-      event.preventDefault();
-      const factor = event.deltaY < 0 ? 1.1 : 0.9;
-      setAstZoom(astZoom * factor, event.clientX, event.clientY);
-    }
+    event.preventDefault();
+    const deltaScale = event.deltaMode === WheelEvent.DOM_DELTA_LINE
+      ? 16
+      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+        ? astOutput.clientHeight
+        : 1;
+    const factor = Math.exp(-event.deltaY * deltaScale * 0.0015);
+    setAstZoom(astZoom * factor, event.clientX, event.clientY);
   },
   { passive: false },
 );
@@ -1059,7 +1160,7 @@ if (paneDivider) {
 try {
   await init();
   compilerReady = true;
-  compilerStatus.textContent = "Compiler loaded.";
+  await compileCurrentSource();
 } catch (error) {
   compilerStatus.textContent = "Compiler failed to load.";
   runtimeOutput.textContent = error instanceof Error ? error.message : String(error);
