@@ -348,8 +348,10 @@ section.title h2 {
 
 .scratch-screenshot {
   display: block;
-  width: 440px;
-  height: auto;
+  width: auto;
+  height: 440px;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .flow {

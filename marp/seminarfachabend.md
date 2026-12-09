@@ -4,34 +4,36 @@ theme: eres-material-dracula
 size: 16:9
 paginate: true
 lang: de
-title: Wie ich eine Programmiersprache gebaut habe
+title: Eigene Programmiersprache? WebAssembly macht’s möglich!
 author: Erik Tschöpe
 ---
 
 <!-- _class: title -->
 
-# Meine eigene Programmiersprache
+# Eigene Programmiersprache?
 
-## Wie ich den Compiler dafür gebaut habe
+## WebAssembly macht’s möglich!
 
 Erik Tschöpe · Seminarfachabend
 
 <!--
 Zeit: 0:25
-Wer hat schon einmal etwas programmiert, zum Beispiel mit Scratch? Auch ohne
-Vorkenntnisse kann man die erste Aufgabe mitlesen: Hallo ausgeben.
+- Frage: Schon mal programmiert? Scratch zählt!
+- Leitidee: Wie versteht der Computer unsere Anweisungen?
+- Start: eine Aufgabe in drei Sprachen
 -->
 
 ---
 
 ## Scratch
 
-<img class="scratch-screenshot" src="assets/scratch-transparent.png" alt="Scratch-Blöcke: Beim Klick auf die grüne Flagge sage Hallo!" />
+<img class="scratch-screenshot" src="assets/scratch-verdoppeln.png" alt="Scratch-Blöcke: Der Block verdoppeln sagt das Doppelte seiner Eingabe. Ein Klick auf die grüne Flagge ruft ihn mit 6 auf." />
 
 <!--
 Zeit: 0:30
-Oben steht, wann das Programm losgeht. Darunter
-steht, was passieren soll. In Scratch setzt man solche Anweisungen zusammen.
+- Frage: Was passiert beim Klick auf die Flagge?
+- „Meine Blöcke“ → eigener Block verdoppeln
+- Eingabe 6 → mal 2 → sage 12
 -->
 
 ---
@@ -39,45 +41,56 @@ steht, was passieren soll. In Scratch setzt man solche Anweisungen zusammen.
 ## Python
 
 ~~~python
-print("Hallo!")
-~~~
+def verdoppeln(zahl):
+    print(zahl * 2)
 
-<!--
-Zeit: 0:25
-Hier tippen wir die Anweisung. print bedeutet ausgeben, der Text steht in
-Anführungszeichen. Auf dem Bildschirm sehen wir wieder Hallo.
--->
-
----
-
-## Java
-
-~~~java
-System.out.println("Hallo!");
+verdoppeln(6)
 ~~~
 
 <!--
 Zeit: 0:30
-Das ist die Ausgabezeile aus einem Java-Programm. Dieselbe Absicht, aber ein
-anderer Name und ein Semikolon. Frage kurz: Was ist in allen drei Beispielen
-gleich geblieben?
+- def → Funktion definieren
+- zahl = Platzhalter · 6 = konkrete Eingabe
+- print → 12
+- Rückfrage: Was bei verdoppeln(9)?
+-->
+
+---
+
+## Rust
+
+~~~rust
+fn verdoppeln(zahl: i32) {
+    println!("{}", zahl * 2);
+}
+
+fn main() {
+    verdoppeln(6);
+}
+~~~
+
+<!--
+Zeit: 0:35
+- fn → Funktion · i32 → Ganzzahltyp
+- main → Start · println! → Ausgabe 12
+- Rust = meine Wahl für den Compiler
+- Rückfrage: Was wiederholt sich aus Python?
 -->
 
 ---
 
 ## Jede Sprache hat Schreibregeln
 
-~~~python
-print("Hallo!")
-~~~
+Drei Schreibweisen, dieselbe Aufgabe.
 
-Woher weiß das Programm, was Anweisung ist und was ausgegeben werden soll?
+**Eine Zahl eingeben → verdoppeln → Ergebnis anzeigen**
 
 <!--
-Zeit: 0:35
-Die Klammern umschließen die Eingabe für print. Die Anführungszeichen markieren
-den Text. Die Regeln dafür heißen Syntax. Wer seine eigene Sprache entwirft,
-muss diese Regeln festlegen und in einem Programm umsetzen.
+Zeit: 0:25
+- Gleiche Aufgabe · andere Schreibregeln = Syntax
+- Wiederverwendbare Funktion · anderer Wert möglich
+- Rückfrage: Was ist überall gleich?
+- Übergang: eigene Regeln → eigener Compiler
 -->
 
 ---
@@ -89,10 +102,30 @@ muss diese Regeln festlegen und in einem Programm umsetzen.
 **Inwiefern erleichtert WebAssembly den Bau eigener Compiler für Amateurentwickler?**
 
 <!--
-Zeit: 0:50
-Für die Facharbeit habe ich das selbst ausprobiert. Mein Versuch bestand darin,
-eine kleine Sprache zu entwerfen und einen Compiler dafür zu bauen. Am Ende
-zeige ich, welchen Teil mir WebAssembly erleichtert hat.
+Zeit: 0:40
+- Leitfrage kurz vorlesen
+- Selbstversuch: eigene Sprache + Mini-Compiler
+- Rückfrage: Was übernimmt dabei WebAssembly?
+-->
+
+---
+
+## Was ist WebAssembly?
+
+**Ein kompaktes Format für Programme.**
+
+<div class="flow" aria-label="Quellcode wird zu WebAssembly übersetzt und kann im Browser oder lokal ausgeführt werden">
+  <div><strong>Quellcode</strong><span>für uns lesbar</span></div>
+  <div><strong>WebAssembly</strong><span>übersetzte Befehle</span></div>
+  <div><strong>Laufzeit</strong><span>im Browser oder lokal</span></div>
+</div>
+
+<!--
+Zeit: 0:40
+- WASM = übersetzte Befehle in kompakter Form
+- Laufzeit = Programm, das die Befehle ausführt
+- Browser oder lokal · dasselbe Zielformat
+- Rückfrage: Welche Teile muss mein Compiler selbst erledigen?
 -->
 
 ---
@@ -104,11 +137,11 @@ zeige ich, welchen Teil mir WebAssembly erleichtert hat.
 **Ein Compiler** übersetzt Code vorher in ein anderes Format.
 
 <!--
-Zeit: 0:40
-Das sind zwei Arten, ein Programm zu verarbeiten. Bei Python übernimmt eine
-Laufzeit die Ausführung. Java zeigt, dass sich die Wege kombinieren lassen:
-Der Java-Compiler erzeugt Bytecode, und die JVM führt ihn aus. In meinem
-Projekt schauen wir auf die Übersetzung vor dem Start.
+Zeit: 0:30
+- Zwei Arten, ein Programm zu verarbeiten
+- Python → Laufzeit
+- Mein Compiler → zuerst übersetzen, danach ausführen
+- Rückfrage: Wo entsteht bei mir das WASM-Modul?
 -->
 
 ---
@@ -122,9 +155,11 @@ Projekt schauen wir auf die Übersetzung vor dem Start.
 </div>
 
 <!--
-Zeit: 0:30
-Das sind die drei Aufgaben, die ich in Rust umgesetzt habe. Man kann den
-Unterschied am besten sehen, wenn durch alle drei dasselbe Beispiel wandert.
+Zeit: 0:25
+- Lexer → Teile erkennen
+- Parser → Beziehungen erkennen
+- Codegenerator → Befehle erzeugen
+- Eigenleistung: diese drei Teile in Rust
 -->
 
 ---
@@ -137,10 +172,11 @@ Unterschied am besten sehen, wenn durch alle drei dasselbe Beispiel wandert.
 - Mit `print` eine Zahl ausgeben
 
 <!--
-Zeit: 0:40
-Ich habe den Umfang bewusst klein gehalten. Int steht für ganze Zahlen.
-Eine Funktion bündelt Anweisungen. main ist die Funktion, die zum Start
-aufgerufen wird. Als einzige eingebaute Ausgabe reicht hier print.
+Zeit: 0:35
+- Int → ganze Zahlen
+- Funktionen · Variablen · Rechnen · Vergleiche
+- if → Entscheidung · while → Wiederholung
+- main → Einstieg · print → Ausgabe
 -->
 
 ---
@@ -155,10 +191,11 @@ fn main() {
 ~~~
 
 <!--
-Zeit: 0:50
-Zeige die Zeile in der Mitte. Man kann schon erahnen, dass dort 12 herauskommt.
-Unsere Frage ist, wie ein selbst gebauter Compiler aus genau dieser Zeile
-etwas macht, das der Browser ausführen kann. return beendet main.
+Zeit: 0:45
+- Zeigen: Zeile mit print
+- Rückfrage: Welche Zahl kommt raus?
+- 12 klar für uns · Weg dorthin für den Compiler?
+- main → Einstieg · return → Ende
 -->
 
 ---
@@ -174,10 +211,11 @@ print(7 + 5);
 </div>
 
 <!--
-Zeit: 0:50
-Jeder Block ist ein Token. Zeige den Namen, eine Zahl und das Plus. Klammern
-und Semikolon bleiben ebenfalls erhalten. Das Leerzeichen neben dem Plus
-ist hier kein eigener Block.
+Zeit: 0:45
+- Ein Block = ein Token
+- print → Name · 7 und 5 → Zahlen · + → Operator
+- Klammern und Semikolon → eigene Tokens
+- Rückfrage: Wo sind die Leerzeichen?
 -->
 
 ---
@@ -192,10 +230,11 @@ ist hier kein eigener Block.
 
 <!--
 Zeit: 0:55
-Der Lexer liest von links nach rechts. Bei einem Namen läuft er weiter,
-solange passende Zeichen folgen. Bei 42 liest er so lange Ziffern, bis
-eine andere Sorte Zeichen kommt. Bei kleiner als schaut er nach, ob danach
-ein Gleichheitszeichen folgt. Solche Regeln habe ich im Lexer festgelegt.
+- Von links nach rechts
+- print → Buchstaben als Name
+- 42 → Ziffern als Zahl
+- < → Blick aufs nächste Zeichen
+- Rückfrage: <= ein oder zwei Tokens? → eins
 -->
 
 ---
@@ -205,10 +244,10 @@ ein Gleichheitszeichen folgt. Solche Regeln habe ich im Lexer festgelegt.
 <div class="parser-sequence"><span><code>print(</code></span><strong><code>7 + 5</code></strong><span><code>);</code></span></div>
 
 <!--
-Zeit: 0:50
-Aus Sicht des Parsers eröffnet die Klammer nach print einen Funktionsaufruf.
-Bis zur schließenden Klammer verarbeitet er den Ausdruck, der an print geht.
-Innerhalb dieses Ausdrucks trennt das Plus die linke und rechte Zahl.
+Zeit: 0:45
+- print + öffnende Klammer → Aufruf
+- Inhalt bis zur schließenden Klammer → Argument
+- Rückfrage: Welche beiden Zahlen gehören zum Plus?
 -->
 
 ---
@@ -225,10 +264,10 @@ Innerhalb dieses Ausdrucks trennt das Plus die linke und rechte Zahl.
 
 <!--
 Zeit: 1:05
-Das ist der Ausschnitt für die Ausgabezeile. Von oben lesen: print bekommt
-ein Argument. Dieses Argument ist eine Addition. Zum Plus gehören links die
-7 und rechts die 5. Der Name für diese Darstellung ist Syntaxbaum, kurz AST.
-Die Klammern sind schon in den Beziehungen aufgegangen.
+- Ausschnitt aus dem Syntaxbaum · AST
+- Oben print → darunter ein Argument
+- Plus → links 7 · rechts 5
+- Rückfrage: Wo steckt die Klammer? → in der Struktur
 -->
 
 ---
@@ -242,10 +281,10 @@ Die Klammern sind schon in den Beziehungen aufgegangen.
 
 <!--
 Zeit: 0:35
-Frag zuerst nach der linken, dann nach der rechten Rechnung. Gib dem
-Publikum einen Moment, beide Ergebnisse selbst auszurechnen.
-Welche beiden Zahlen gehören jeweils zum ersten Rechenschritt?
-Erst auf der nächsten Folie auflösen.
+- Links: 7 + 5 × 2
+- Rechts: (7 + 5) × 2
+- Rückfrage: Was kommt jeweils zuerst dran?
+- Kurz warten · Ergebnisse erst nächste Folie
 -->
 
 ---
@@ -285,11 +324,10 @@ Erst auf der nächsten Folie auflösen.
 
 <!--
 Zeit: 0:50
-Zeig links den lila Mal-Knoten unter dem Plus. Erst ergibt 5 mal 2 die 10,
-dann kommt die 7 dazu. Rechts machen die Klammern aus 7 plus 5 einen
-eigenen Teil. Deshalb sitzt das Plus unter dem Mal-Knoten. Erst ergibt
-7 plus 5 die 12, dann wird verdoppelt. Mein Parser kennt beide Regeln.
-Für die Übersetzung gehen wir jetzt zurück zum Hauptbeispiel 7 plus 5.
+- Links: × unter + → 10, dann 17
+- Rechts: + unter × → 12, dann 24
+- Rückfrage: Welches Zeichen sitzt jeweils unten?
+- Zurück zum Hauptbeispiel 7 + 5
 -->
 
 ---
@@ -319,11 +357,11 @@ Der Stack ist ein Stapel für Zwischenwerte. Alles kommt oben drauf und wird obe
 
 <!--
 Zeit: 0:50
-Der Codegenerator besucht im Baum zuerst die beiden Zahlen und erzeugt
-danach den Additionsbefehl. Intern sammelt er diese Schritte in einer
-Anweisungsliste, kurz IR. Bei der Ausführung verhält sich der Stack wie
-ein Tellerstapel: Die 5 liegt über der 7. Der Additionsbefehl nimmt beide
-Werte weg und legt die 12 darauf. Die Ausgabe verbraucht diesen Wert.
+- Codegenerator → 7, 5, dann Addition
+- IR → interne Liste dieser Schritte
+- Stack wie Tellerstapel: 5 auf 7
+- Rückfrage: Was liegt nach der Addition oben? → 12
+- print → 12 runter vom Stack
 -->
 
 ---
@@ -341,12 +379,11 @@ WebAssembly rechnet auf dem Stack. Darauf läuft auch das übersetzte Programm a
 
 <!--
 Zeit: 0:55
-Dieser Ausschnitt gehört zu main. Zeig i64.const für das Ablegen und i64.add
-für die Addition. Den Stack kann man im Quelltext meiner Sprache nicht
-sehen. Der Compiler erzeugt die Befehle dafür. i64 steht für eine Ganzzahl
-mit 64 Bit. Der Aufruf
-mit der Nummer 0 steht hier für die Ausgabefunktion. WAT ist die lesbare
-Textdarstellung der WebAssembly-Befehle.
+- WAT → lesbare Textform von WASM
+- i64.const → Zahl auf den Stack
+- i64.add → beide runter, Summe drauf
+- call 0 → Ausgabe · i64 → 64-Bit-Ganzzahl
+- Rückfrage: Welcher Befehl gehört zum Plus?
 -->
 
 ---
@@ -360,10 +397,11 @@ Textdarstellung der WebAssembly-Befehle.
 </div>
 
 <!--
-Zeit: 0:40
-Der Compiler erzeugt das binäre Modul. Der Playground zeigt uns das
-zusätzlich als WAT an. Beim Start führt der Browser das Modul aus und
-stellt die Funktion bereit, die das Ergebnis im Ausgabefeld anzeigt.
+Zeit: 0:35
+- Compiler → binäres WASM-Modul
+- Browser → Modul starten
+- Browser stellt Ausgabe bereit · Playground zeigt WAT
+- Rückfrage: Brauchen wir zwingend einen Browser?
 -->
 
 ---
@@ -380,12 +418,10 @@ Je nach Programm kann die Ausführung fast so schnell sein wie mit direkt erzeug
 
 <!--
 Zeit: 0:45
-In der Facharbeit habe ich den erzeugten Code lokal mit Wasmtime ausgeführt.
-WebAssembly ist das Zielformat meines Compilers. Den passenden Maschinencode
-erzeugt Wasmtime per JIT. Wie nah die Geschwindigkeit an einem direkt für den
-Prozessor kompilierten Programm liegt, hängt von der Aufgabe und der Laufzeit
-ab. Für diesen Selbstversuch habe ich gezeigt, dass der Code läuft. Für die
-Demo zeige ich jetzt die Ausführung im Browser.
+- Selbstversuch: lokal mit Wasmtime
+- Wasmtime → JIT → Maschinencode
+- Je nach Aufgabe nahe an nativer Geschwindigkeit
+- Gezeigt im Versuch: Ausführung · Übergang zur Demo
 -->
 
 ---
@@ -394,13 +430,16 @@ Demo zeige ich jetzt die Ausführung im Browser.
 
 # Live-Beispiel
 
+(Demo: [Playground](https://justeres.github.io/facharbeit))
+
 <!--
 Zeit: 4:00
-In den vorbereiteten Browser-Tab wechseln. Zuerst 7 + 5 kompilieren. Im
-Inspektor je eine Stelle zeigen: die Plusmarke in Tokens, den Plusknoten mit
-zwei Kindern im AST und i64.add in WAT. Dann Run und Ausgabe 12 zeigen.
-Anschließend dein zweites Beispiel wählen und daran eine neue Stelle im
-AST und die passende Stelle in WAT zeigen. Bei einem Ausfall den vorbereiteten Screenshot separat öffnen.
+- Browser-Tab → Addition → 7 + 5
+- Tokens: + · AST: + mit 7 und 5 · WAT: i64.add
+- Rückfrage: Was erwarten wir? → Run → 12
+- Klassenfahrt: 30 → 31 Personen · Budget 30 €
+- Preis 21 → 33 € · Budgetcheck 1 → 0
+- Optional: AST-Vollbild · Ersatz: Screenshot
 -->
 
 ---
@@ -413,8 +452,9 @@ AST und die passende Stelle in WAT zeigen. Bei einem Ausfall den vorbereiteten S
 
 <!--
 Zeit: 0:50
-Beim Parser musste ich zum Beispiel entscheiden, wie ein Funktionsaufruf
-aufgebaut ist und wie Rechenzeichen gruppiert werden. Diese Regeln habe ich im Parser selbst umgesetzt.
+- Eigenleistung: Sprachregeln + Compiler + Playground
+- Parser: Aufrufe und Rechenreihenfolge
+- Rückfrage: Was musste ich beim Parser entscheiden?
 -->
 
 ---
@@ -429,11 +469,11 @@ Sprachregeln und Syntaxbaum blieben meine Aufgabe.
 
 <!--
 Zeit: 0:55
-Die Erleichterung lag vor allem bei der Zielausgabe. Für meinen Prototyp
-konnte ich WebAssembly erzeugen und die vorhandene Laufzeit für die Ausführung
-nutzen. Die schwierigste eigene Aufgabe war der Parser. Die beiden
-Rechnungen zeigen, wie die Reihenfolge der Operatoren den Baum bestimmt.
-Auch die Ausgabe brauchte eine Funktion, die die Laufzeit bereitstellt.
+- Antwort: ein gemeinsames Zielformat
+- Browser oder Wasmtime → vorhandene Laufzeiten
+- Eigene Arbeit: Sprachregeln, Parser, Übersetzung
+- Rückfrage zum Schluss: Was nehmt ihr mit?
+- Fragen aus dem Publikum
 -->
 
 ---
@@ -449,3 +489,10 @@ Auch die Ausgabe brauchte eine Funktion, die die Laufzeit bereitstellt.
 - [Wasmtime · Ausführung außerhalb des Browsers](https://docs.wasmtime.dev/introduction.html)
 - [Wasmtime · JIT und Maschinencode](https://docs.wasmtime.dev/api/wasmtime/)
 - [CCGrid 2024 · WebAssembly im Vergleich zu nativem Code](https://orbilu.uni.lu/bitstream/10993/62285/1/A%20Cross-Architecture%20Evaluation%20of%20WebAssembly.pdf)
+
+<!--
+Zeit: 0:00
+- Reserve bei Quellenfragen
+- Facharbeit + Grundlagenvortrag
+- MDN: WASM und WAT · Wasmtime · CCGrid 2024
+-->

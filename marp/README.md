@@ -6,12 +6,12 @@ liefert den Einstieg in Syntax, Ausführung und Syntaxbäume.
 
 | Zeit | Folien | Inhalt |
 |---|---|---|
-| 0:00–3:55 | 1–7 | Dieselbe Ausgabe in Scratch, Python und Java. Daraus folgen die Schreibregeln, die Forschungsfrage und der Unterschied zwischen Interpretation und Übersetzung. |
-| 3:55–14:10 | 8–20 | Die eigene Sprache und die Übersetzung von `print(7 + 5)`. Zwei Rechenbäume zeigen den Einfluss der Klammern. Der Stack zeigt die Rechnung Schritt für Schritt, bevor das Programm im Browser und mit Wasmtime läuft. |
-| 14:10–18:10 | 21 | Im Playground erst die Addition von den Tokens bis zur Ausgabe zeigen, dann das zweite Beispiel aus dem Browser auswählen. |
-| 18:10–19:55 | 22–23 | Den eigenen Beitrag benennen und die Forschungsfrage beantworten. |
+| 0:00–4:15 | 1–8 | Dieselbe Verdopplungsfunktion in Scratch, Python und Rust. Danach die Forschungsfrage, eine Einführung zu WebAssembly und der Unterschied zwischen Interpretation und Übersetzung. |
+| 4:15–14:00 | 9–21 | Die eigene Sprache und die Übersetzung von `print(7 + 5)`. Zwei Rechenbäume zeigen den Einfluss der Klammern. Der Stack zeigt die Rechnung Schritt für Schritt, bevor das Programm im Browser und mit Wasmtime läuft. |
+| 14:00–18:00 | 22 | Im Playground zuerst die Addition zeigen. Danach bei der Klassenfahrt von 30 auf 31 Personen wechseln. |
+| 18:00–19:45 | 23–24 | Den eigenen Beitrag benennen und die Forschungsfrage beantworten. |
 
-Die Quellen stehen auf Folie 24. Bei einem Demoausfall kann der Screenshot in
+Die Quellen stehen auf Folie 25. Bei einem Demoausfall kann der Screenshot in
 `assets/playground-demo-12.png` separat geöffnet werden.
 
 ## Vorschau und Export
@@ -20,7 +20,8 @@ Marp for VS Code ist installiert. Öffne diesen Worktree in VS Code und nutze
 `Markdown: Open Preview to the Side` für die Vorschau. Die lokale Einstellung in
 `.vscode/settings.json` registriert `theme.css`.
 
-Mit Marp CLI 4.5.1 lassen sich PDF, HTML und separate Notizen erzeugen:
+Marp CLI 4.5.1 erzeugt Folien und Notizen. Typst setzt daraus die druckbaren
+Karteikarten und die iPad-Ansicht:
 
 ```bash
 ./marp/build.sh
@@ -28,8 +29,16 @@ Mit Marp CLI 4.5.1 lassen sich PDF, HTML und separate Notizen erzeugen:
 
 Die Dateien landen in `marp/dist/`, das absichtlich nicht versioniert wird.
 Die PDF ist für den Vortrag gedacht. Die HTML-Version eignet sich für die
-Präsentation mit Marps Presenter View; die Notizen enthalten Zeitmarken und
-Sprechhinweise.
+Präsentation mit Marps Presenter View. Die Notizen enthalten Folienzeiten,
+Stichpunkte und Rückfragen. `seminarfachabend-karteikarten.pdf` setzt dieselben
+Stichpunkte als vier ausschneidbare Karten pro A4-Seite. Die Quellenfolie hat
+keine Sprechzeit und bleibt in den Textnotizen. Änderungen am Text direkt in
+den Marp-Notizen vornehmen.
+
+`seminarfachabend-ipad.pdf` ist für die Anzeige im Hochformat ausgelegt.
+Zwei Karten stehen untereinander. Jede Karte zeigt die Marp-Folie und darunter
+ihre Stichpunkte. Foliennummer und Sprechzeit stehen oben. Für die Projektion
+ist `seminarfachabend.pdf` vorgesehen.
 
 ## Bilder, Code und Plugins
 
